@@ -29,27 +29,133 @@
     <!-- ======== HEADER VÉGE ======== -->
 
     <!-- ======== ITT VAN AZ OLDAL SAJÁT TARTALMA ======== -->
-    <main>
-        
-        
+
 <main>
-    <div class="kep-tarto">
-        <img id="kep" src="kepek/kep1.jpg" alt="Megjelenített kép">
 
-        <div class="gombok">
-            <button onclick="vissza()" aria-label="Előző kép">
-                &#10094;
-            </button>
+    <!-- FELSŐ ESZKÖZTÁR -->
+    <div class="terkep-eszkoztar">
 
-            <button onclick="tovabb()" aria-label="Következő kép">
-                &#10095;
-            </button>
+        <div class="oldal-info">
+            <span class="status-pont"></span>
+            <span>INTERAKTÍV TÉRKÉP</span>
         </div>
+
+        <!-- HELYISÉG KERESŐ -->
+        <div class="kereso-tarto">
+
+            <span class="kereso-ikon">⌕</span>
+
+            <input
+                type="text"
+                id="roomSearch"
+                list="roomList"
+                placeholder="Helyiség keresése..."
+                autocomplete="off"
+            >
+
+            <datalist id="roomList"></datalist>
+
+        </div>
+
     </div>
+
+
+    <!-- NAVIGÁCIÓS SÁV -->
+    <div class="navigacio">
+
+        <div class="utvonal">
+            <span class="utvonal-jel">HELYSZÍN</span>
+            <span class="elvalaszto">/</span>
+            <span id="breadcrumb">Kezdőkép - iskola</span>
+        </div>
+
+        <div class="navigacio-gombok">
+
+            <button id="back" class="nav-gomb" type="button">
+                <span>←</span> Vissza
+            </button>
+
+            <button id="home" class="nav-gomb home-gomb" type="button">
+                <span>⌂</span> Főoldal
+            </button>
+
+            <button id="infoBtn" class="nav-gomb info-gomb"
+                type="button" style="display:none;">
+                <span>ⓘ</span> Információ
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- TÉRKÉP -->
+    <section class="terkep-kontener">
+
+        <div class="terkep">
+
+            <!--
+                A KÉPET A JAVASCRIPT TÖLTI BE.
+                A mirelit.js scenes objektumában
+                változtathatod meg a képek elérési útját.
+            -->
+            <img
+                id="photo"
+                src="images/iskola.jpg"
+                alt="Interaktív térkép"
+            >
+
+            <!-- KATTINTHATÓ PONTOK -->
+            <div id="points"></div>
+
+            <!-- TÉRKÉP FELIRAT -->
+            <div class="terkep-felirat">
+                <span class="felirat-pont"></span>
+                Kattints a számozott pontokra a navigációhoz
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- INFORMÁCIÓS ABLAK -->
+    <div id="infoModal" class="modal-hatter">
+
+        <div class="info-ablak">
+
+            <div class="modal-fejlec">
+
+                <div>
+                    <span class="modal-kisfelirat">
+                        HELYISÉG INFORMÁCIÓ
+                    </span>
+
+                    <h2 id="modalTitle">Helyiség neve</h2>
+                </div>
+
+                <button
+                    id="closeInfo"
+                    class="modal-bezar"
+                    type="button"
+                    aria-label="Bezárás">
+                    ×
+                </button>
+
+            </div>
+
+            <div class="modal-tartalom">
+                <p id="modalContent"></p>
+            </div>
+
+            <div class="modal-lablec">
+                <span class="status-pont"></span>
+                Ipari MAP • Információ
+            </div>
+
+        </div>
+
+    </div>
+
 </main>
-        
-        
-    </main>
 
     <!-- ======== FOOTER (másold változtatás nélkül) ======== -->
     <footer>
