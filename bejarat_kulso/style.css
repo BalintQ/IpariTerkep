@@ -9,12 +9,7 @@ body {
     font-family: Montserrat, Arial, sans-serif;
     color: #182235;
     margin: 0;
-    background: blue;
-    background-image:
-    linear-gradient(45deg, gray 25%, transparent 0%), 
-    linear-gradient(-45deg, black 25%, transparent 0%),
-    linear-gradient(45deg, transparent 0%, green  75%),
-    linear-gradient(-45deg, transparent 0%, black 75%);
+    background: lightblue;
 
     background-size:20px 20px;    
     background-position:0 0, 10px 0, 10px -10px, 0px 10px;
@@ -132,6 +127,8 @@ html {
     width: 60%;
     height: auto;
     margin: auto;
+    border-radius: 25px;
+    padding-top: 5px;
 }
 
 #points {
@@ -182,4 +179,3 @@ html {
         font-size: 20px;
     }
 }
->>>>>>> a58f284decaf99f5517600747647a1f4f1ff6ec5
