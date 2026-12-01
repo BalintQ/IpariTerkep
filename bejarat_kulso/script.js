@@ -1,12 +1,12 @@
 const Iszarny = {
     start:{
-        title: 'Főbejárat',
+        title: 'Tanári Parkoló',
         image: '../pictures/large/corridor/I_szarny/_MG_9752.JPG',
         points: [
             { name: 'Menjé ki', x: 48, y: 50, target: 'tanariparkolo' },
             { name: 'Megfordul', x: 50, y: 80, target: 'belsoudvar_I' },
         ]
-    },
+    },  
 
     tanariparkolo:{
         title: 'Tanári Parkoló',
@@ -23,6 +23,15 @@ const Iszarny = {
         points: [
             { name: 'Belsőudvar', x: 50, y: 50, target: '' },
             { name: 'Megfordul', x: 50, y: 80, target: 'tanariparkolo' },
+        ]
+    },
+
+        labor_kijarat:{
+        title: 'Labor Kijárat',
+        image: '../pictures/large/corridor/Labor/_MG_9802.JPG',
+        points: [
+            { name: '', x: 50, y: 50, target: '' },
+            { name: '', x: 50, y: 80, target: '' },
         ]
     }
 }
