@@ -23,7 +23,7 @@
         "image": "pictures/small/corridor/Szeles_Konyvtar/img_9829.jpg",
         "points": [
             { "name": "Visszafoldulás", "x": 50, "y": 100, "target": "konyvtarAjto_a" },
-            { "name": "Tovább", "x": 50, "y": 100, "target": "konyvtarTitkarsag_b" }
+            { "name": "Tovább", "x": 50, "y": 50, "target": "konyvtarTitkarsag_b" }
         ],
         "info": "TODO"
     },
@@ -32,7 +32,7 @@
         "image": "pictures/small/corridor/Szeles_Konyvtar/img_9830.jpg",
         "points": [
             { "name": "Visszafordulás", "x": 50, "y": 100, "target": "konyvtarTitkarsag_b" },
-            { "name": "Tovább", "x": 50, "y": 100, "target": "konyvtarAjto_a" }
+            { "name": "Tovább", "x": 50, "y": 50, "target": "konyvtarAjto_a" }
         ],
         "info": "TODO"
     },
@@ -40,7 +40,7 @@
         "title": "Könyvtár titkárság",
         "image": "pictures/small/corridor/Szeles_Konyvtar/img_9830.jpg",
         "points": [
-            { "name": "Visszafordulás", "x": 50, "y": 100, "target": "konyvtarTitkarsag_b" }
+            { "name": "Visszafordulás", "x": 50, "y": 100, "target": "konyvtarTitkarsag_a" }
         ],
         "info": "TODO"
     }
