@@ -1,7 +1,7 @@
 const Mirelit = {
     szuk_vege: {
         title: 'Szűkfolyosó kezdete',
-        image: '',
+        image: './kepek/Szuk_vege.JPG',
         points: [
             { name: 'szuk_vege', x: 50, y: 55, target: 'szuk_eleje' },
         ]
@@ -9,7 +9,7 @@ const Mirelit = {
 
      szuk_eleje: {
         title: 'Szűk folyosó az I szárny felé',
-        image: '',
+        image: './kepek/Szuk_eleje.JPG',
         points: [
             { name: 'szuk_vege', x: 50, y: 55, target: 'szuk_vege' },
             { name: 'szuk_eleje2', x: 50, y: 70, target: 'szuk_eleje2' }
@@ -18,7 +18,7 @@ const Mirelit = {
 
     szuk_eleje2:{
         title: 'Szűk folyosó az I szárny felé',
-        image: '',
+        image: './kepek/Szuk_eleje2.JPG',
         points: [
             { name: 'i_elagazas', x: 30, y: 50, target: 'i_elagazas' },
             { name: 'szuk_eleje', x: 40, y: 50, target: 'szuk_eleje' },
@@ -27,7 +27,7 @@ const Mirelit = {
 
     i_elagazas:{
         title: 'Szűk folyosó I elágazás',
-        image: '',
+        image: './kepek/I_elagazas.JPG',
         points: [
             { name: 'i_szarny', x: 30, y: 50, target: 'i_szarny' },
             { name: 'szuk_eleje2', x: 40, y: 50, target: 'szuk_eleje2' },
@@ -37,7 +37,7 @@ const Mirelit = {
 
     szuk_vege_mirelit:{
         title: 'Szűk folyosó vége',
-        image: '',
+        image: './kepek/Szuk_vege_mirelit.JPG',
         points: [
             { name: 'Belsőudvar', x: 30, y: 50, target: 'i_elagazas' },
             { name: 'Vissza', x: 40, y: 50, target: '' },
@@ -46,7 +46,7 @@ const Mirelit = {
 
     szuk_vege_h_szarny:{
         title: 'H elágazás',
-        image: '',
+        image: './kepek/Szuk_vege_H_szarny.JPG',
         points: [
             { name: 'szuk_vege_mirelit', x: 60, y: 45, target: 'szuk_vege_mirelit' },
             { name: 'mirelit_lepcso', x: 33, y: 60, target: 'mirelit_lepcso' },
@@ -56,7 +56,7 @@ const Mirelit = {
 
       mirelit_lepcso:{
         title: 'Mirelit lépcső',
-        image: '',
+        image: '/kepek/Mirelit_lepcso.JPG',
         points: [
             { name: 'Termek', x: 22, y: 55, target: 'I204' },
             { name: 'Tanari', x: 25, y: 60, target: 'tanari' },
@@ -65,7 +65,7 @@ const Mirelit = {
 
       mirelit_lepcso2:{
         title: 'Mirelit lépcső',
-        image: '',
+        image: './kepek/Mirelit_lepcso2.JPG',
         points: [
             { name: 'mirelit_eleje', x: 22, y: 55, target: 'mirelit_eleje' },
             { name: 'mirelit_lepcso', x: 50, y: 55, target: 'mirelit_lepcso' },
@@ -75,7 +75,7 @@ const Mirelit = {
 
     mirelit_eleje:{
         title: 'Mirelit folyosó eleje',
-        image: '',
+        image: './kepek/Mirelit_eleje.JPG',
         points: [
             { name: 'I204', x: 35, y: 55, target: 'I204' },
             { name: 'További termek', x: 53, y: 60.5, target: 'I203' },
@@ -87,7 +87,7 @@ const Mirelit = {
 
        mirelit:{
         title: 'Mirelit',
-        image: '',
+        image: './kepek/Mirelit.JPG',
         points: [
             { name: 'mirelit_eleje', x: 35, y: 55, target: 'mirelit_eleje' },
             { name: 'mirelit_vege', x: 35, y: 55, target: 'mirelit_vege' },
@@ -95,8 +95,8 @@ const Mirelit = {
     },
 
        mirelit_vege:{
-        title: 'Termek',
-        image: '../pictures/large/corridor/I_szarny/_MG_9739.jpg',
+        title: 'Mirelit folyosó vége',
+        image: './kepek/Mirelit_vege.JPG',
         points: [
             { name: 'mirelit', x: 35, y: 55, target: 'mirelit' },
         ]
