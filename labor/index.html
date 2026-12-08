@@ -28,8 +28,10 @@
     </header>
     <main>
 
-        <div class="terkep">
-
+        <div id="terkep">
+            <img id="photo" alt="Interaktív iskolai kép">
+            <div id="points"></div>
+            <div id="infoBtn">i</div>
         </div>
 
     </main>
@@ -45,7 +47,7 @@
                 if (response.ok) {
                     Labor = await response.json();
                     console.log(Labor);
-                    Altalanos("masodikVege");
+                    Altalanos("labor_1A");
                 }
             } catch (error) {
                 console.log(error);
@@ -54,10 +56,29 @@
 
         const Altalanos = (helyzet) => {
             let terkep = document.getElementById("terkep");
-            
-            helyszin = Labor[helyzet];
+            let photo = document.getElementById("photo");
+            photo.src = Labor[helyzet].image;
+
+            let helyszin = Labor[helyzet];
+            let points = document.getElementById("points");
+            points.innerHTML = "";
+            for (let point of helyszin.points) {
+                let pointElement = document.createElement("button");
+                pointElement.style.left = point.x + "%";
+                pointElement.style.top = point.y + "%";
+
+                let pointText = document.createElement("div");
+                pointText.style.left = point.x + "%";
+                pointText.style.top = point.y + "%";
+                pointText.textContent = point.name;
+
+                points.append(pointText, pointElement);
+
+                pointElement.addEventListener("click", () => {
+                    Altalanos(point.target);
+                });
+            }
             console.log(helyszin);
-            //terkep.innerHTML = `<img src="${helyszin.image}"></img>`;
         }
 
         getLabor();
