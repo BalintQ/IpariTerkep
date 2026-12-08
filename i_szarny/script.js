@@ -174,4 +174,3 @@ const General=(id)=>{
 }
 
 General('start');
-
