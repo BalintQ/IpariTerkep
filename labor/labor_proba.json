@@ -1,569 +1,405 @@
 {
   "labor_1A": {
     "title": "Labor_2emelet_vege",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9789.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9789.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9789.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9789.JPG",
     "points": [
-      { "name": "Tovább a labor szárnyon", "x": 50, "y": 50, "target": "labor_2A" },
-      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_1B" }
+      { "name": "Tovább a labor szárnyon", "x": 49, "y": 66, "target": "labor_2A" },
+      { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_1B" }
     ],
     "info": "Nyíló tantermek: Nincs terem; Továbbhaladási irány: labor második emelet"
   },
 
   "labor_1B": {
     "title": "Labor_2emelet_vege",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9790.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9790.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9790.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9790.JPG",
     "points": [
-      { "name": "Megfordulás (Tovább a folyosón)", "x": 50, "y": 85, "target": "labor_1A" }
+      { "name": "Megfordulás (Tovább a folyosón)", "x": 50, "y": 90, "target": "labor_1A" }
     ],
     "info": "Nyíló tantermek: L 103; Továbbhaladási irány: Zsákutca (Vissza)"
   },
 
   "labor_2A": {
     "title": "Labor",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9791.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9791.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9791.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9791.JPG",
     "points": [
-      { "name": "Tovább előre", "x": 50, "y": 50, "target": "labor_3A" },
-      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_2B" }
+      { "name": "Tovább előre", "x": 48, "y": 65, "target": "labor_3A" },
+      { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_2B" }
     ],
     "info": "Nyíló tantermek: L 105; Továbbhaladási irány: labor második emelet"
   },
 
   "labor_2B": {
     "title": "Labor",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9792.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9792.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9792.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9792.JPG",
     "points": [
-      { "name": "Vissza a folyosó vége felé", "x": 50, "y": 50, "target": "labor_1B" },
-      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_2A" }
+      { "name": "Vissza a folyosó vége felé", "x": 51, "y": 68, "target": "labor_1B" },
+      { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_2A" }
     ],
     "info": "Nyíló tantermek: L 106; Továbbhaladási irány: vissza a folyosó vége felé"
   },
 
   "labor_3A": {
     "title": "Labor",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9793.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9793.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9793.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9793.JPG",
     "points": [
-      { "name": "Tovább előre", "x": 50, "y": 50, "target": "labor_4A" },
-      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_3B" }
+      { "name": "Tovább előre", "x": 48, "y": 66, "target": "labor_4A" },
+      { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_3B" }
     ],
     "info": "Nyíló tantermek: L 107; Továbbhaladási irány: labor második emelet"
   },
 
   "labor_3B": {
     "title": "Labor",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9794.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9794.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9794.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9794.JPG",
     "points": [
-      { "name": "Vissza", "x": 50, "y": 50, "target": "labor_2B" },
-      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_3A" }
+      { "name": "Vissza", "x": 51, "y": 68, "target": "labor_2B" },
+      { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_3A" }
     ],
     "info": "Nyíló tantermek: L 108; Továbbhaladási irány: vissza"
   },
 
   "labor_4A": {
     "title": "Labor",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9795.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9795.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9795.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9795.JPG",
     "points": [
-      { "name": "Tovább előre", "x": 50, "y": 50, "target": "labor_5A" },
-      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_4B" }
+      { "name": "Tovább előre", "x": 46, "y": 65, "target": "labor_5A" },
+      { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_4B" }
     ],
     "info": "Nyíló tantermek: L 109; Továbbhaladási irány: labor második emelet"
   },
 
   "labor_4B": {
     "title": "Labor",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9796.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9796.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9796.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9796.JPG",
     "points": [
-      { "name": "Vissza", "x": 50, "y": 50, "target": "labor_3B" },
-      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_4A" }
+      { "name": "Vissza", "x": 50, "y": 68, "target": "labor_3B" },
+      { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_4A" }
     ],
     "info": "Nyíló tantermek: L 109; Továbbhaladási irány: vissza"
   },
 
   "labor_5A": {
     "title": "Labor",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9797.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9797.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9797.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9797.JPG",
     "points": [
-      { "name": "Tovább az üvegajtón át", "x": 50, "y": 50, "target": "labor_5C" },
-      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_5B" }
+      { "name": "Tovább az üvegajtón át", "x": 47, "y": 62, "target": "labor_5C" },
+      { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_5B" }
     ],
     "info": "Nyíló tantermek: L 110; Továbbhaladási irány: labor szárny előtér / lépcsőház"
   },
 
   "labor_5B": {
     "title": "Labor",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9798.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9798.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9798.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9798.JPG",
     "points": [
-      { "name": "Vissza", "x": 50, "y": 50, "target": "labor_4B" },
-      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_5A" }
+      { "name": "Vissza", "x": 52, "y": 67, "target": "labor_4B" },
+      { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_5A" }
     ],
     "info": "Nyíló tantermek: L 110; Továbbhaladási irány: vissza"
   },
 
   "labor_5C": {
     "title": "Labor_2emelet_eloter",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9799.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9799.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9799.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9799.JPG",
     "points": [
-      { "name": "Tovább a lépcsőházhoz", "x": 75, "y": 55, "target": "labor_6A" },
-      { "name": "Vissza a 2. emeleti labor folyosóra", "x": 50, "y": 85, "target": "labor_5B" }
+      { "name": "Tovább a lépcsőházhoz", "x": 76, "y": 58, "target": "labor_6A" },
+      { "name": "Vissza a 2. emeleti labor folyosóra", "x": 50, "y": 90, "target": "labor_5B" }
     ],
     "info": "Nyíló tantermek: Nincs (öltözőszekrények); Továbbhaladási irány: lépcsőház"
   },
 
   "labor_6A": {
     "title": "Labor_lepcsohaz_2emelet",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9800.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9800.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9800.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9800.JPG",
     "points": [
-      { "name": "Lépcsőn lefele", "x": 50, "y": 55, "target": "labor_6B" },
-      { "name": "Vissza az előtérbe", "x": 50, "y": 85, "target": "labor_5C" }
+      { "name": "Lépcsőn lefele", "x": 54, "y": 68, "target": "labor_6B" },
+      { "name": "Vissza az előtérbe", "x": 50, "y": 90, "target": "labor_5C" }
     ],
     "info": "Nyíló tantermek: Nincs; Továbbhaladási irány: lépcsőn lefele a földszintre"
   },
 
   "labor_6B": {
     "title": "Labor_lepcsohaz_kozep",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9801.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9801.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9801.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9801.JPG",
     "points": [
-      { "name": "Tovább lefele a földszintre", "x": 55, "y": 75, "target": "labor_7A" },
-      { "name": "Felfele a 2. emeletre", "x": 35, "y": 40, "target": "labor_6A" }
+      { "name": "Tovább lefele a földszintre", "x": 58, "y": 78, "target": "labor_7A" },
+      { "name": "Felfele a 2. emeletre", "x": 31, "y": 48, "target": "labor_6A" }
     ],
     "info": "Nyíló tantermek: Nincs; Továbbhaladási irány: lépcsőn lefele vagy felfele"
   },
 
   "labor_7A": {
     "title": "Labor_foldszint_bejarat",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9802.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9802.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9802.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9802.JPG",
     "points": [
-      { "name": "Megfordulás a kijáratok felé", "x": 50, "y": 85, "target": "labor_7B" }
+      { "name": "Megfordulás a kijáratok felé", "x": 50, "y": 90, "target": "labor_7B" }
     ],
     "info": "Nyíló tantermek: Nincs; Továbbhaladási irány: Főbejárat / Kijárat"
   },
 
   "labor_7B": {
     "title": "Labor_foldszint_kijarat",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9803.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9803.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9803.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9803.JPG",
     "points": [
-      { "name": "Tovább a földszinti labor folyosóra", "x": 50, "y": 85, "target": "labor_8A" }
+      { "name": "Tovább a földszinti labor folyosóra", "x": 50, "y": 90, "target": "labor_8A" }
     ],
     "info": "Nyíló tantermek: Nincs; Továbbhaladási irány: Oldalsó kijárat"
   },
 
   "labor_8A": {
     "title": "Labor_foldszint",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9804.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9804.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9804.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9804.JPG",
     "points": [
-      { "name": "Tovább az üvegajtón át", "x": 35, "y": 50, "target": "labor_9A" },
-      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_8B" }
+      { "name": "Tovább az üvegajtón át", "x": 36, "y": 60, "target": "labor_9A" },
+      { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_8B" }
     ],
     "info": "Nyíló tantermek: L 005; Továbbhaladási irány: földszinti labor szárny"
   },
 
   "labor_8B": {
     "title": "Labor_foldszint",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9805.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9805.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9805.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9805.JPG",
     "points": [
-      { "name": "Vissza a kijáratokhoz", "x": 50, "y": 50, "target": "labor_7B" },
-      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_8A" }
+      { "name": "Vissza a kijáratokhoz", "x": 51, "y": 72, "target": "labor_7B" },
+      { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_8A" }
     ],
     "info": "Nyíló tantermek: L 005; Továbbhaladási irány: oldalsó kijárat"
   },
 
   "labor_9A": {
     "title": "Labor_foldszint",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9806.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9806.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9806.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9806.JPG",
     "points": [
-      { "name": "Tovább előre a folyosón", "x": 50, "y": 50, "target": "labor_10A" },
-      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_9B" }
+      { "name": "Tovább előre a folyosón", "x": 48, "y": 66, "target": "labor_10A" },
+      { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_9B" }
     ],
     "info": "Nyíló tantermek: Nincs; Továbbhaladási irány: földszinti labor szárny"
   },
 
   "labor_9B": {
     "title": "Labor_foldszint",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9807.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9807.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9807.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9807.JPG",
     "points": [
-      { "name": "Vissza az üvegajtón át", "x": 50, "y": 50, "target": "labor_8B" },
-      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_9A" }
+      { "name": "Vissza az üvegajtón át", "x": 47, "y": 62, "target": "labor_8B" },
+      { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_9A" }
     ],
     "info": "Nyíló tantermek: Nincs; Továbbhaladási irány: vissza a kijárat felé"
   },
 
   "labor_10A": {
     "title": "Labor_foldszint",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9808.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9808.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9808.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9808.JPG",
     "points": [
-      { "name": "Tovább előre a folyosón", "x": 50, "y": 50, "target": "labor_11A" },
-      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_10B" }
+      { "name": "Tovább előre a folyosón", "x": 49, "y": 66, "target": "labor_11A" },
+      { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_10B" }
     ],
     "info": "Nyíló tantermek: L 006; Továbbhaladási irány: földszinti labor szárny"
   },
 
   "labor_10B": {
     "title": "Labor_foldszint",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9809.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9809.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9809.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9809.JPG",
     "points": [
-      { "name": "Vissza", "x": 50, "y": 50, "target": "labor_9B" },
-      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_10A" }
+      { "name": "Vissza", "x": 48, "y": 66, "target": "labor_9B" },
+      { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_10A" }
     ],
     "info": "Nyíló tantermek: L 005; Továbbhaladási irány: vissza"
   },
 
   "labor_11A": {
     "title": "Labor_foldszint",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9810.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9810.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9810.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9810.JPG",
     "points": [
-      { "name": "Tovább az ajtón át", "x": 45, "y": 50, "target": "labor_12A" },
-      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_11B" }
+      { "name": "Tovább az ajtón át", "x": 43, "y": 60, "target": "labor_12A" },
+      { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_11B" }
     ],
     "info": "Nyíló tantermek: Nincs (szertárszekrények); Továbbhaladási irány: földszinti labor szárny vége"
   },
 
   "labor_11B": {
     "title": "Labor_foldszint",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9811.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9811.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9811.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9811.JPG",
     "points": [
-      { "name": "Vissza", "x": 50, "y": 50, "target": "labor_10B" },
-      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_11A" }
+      { "name": "Vissza", "x": 48, "y": 66, "target": "labor_10B" },
+      { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_11A" }
     ],
     "info": "Nyíló tantermek: Nincs (szertárszekrények); Továbbhaladási irány: vissza a kijárat felé"
   },
 
   "labor_12A": {
     "title": "Labor_emelet_szarny",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9812.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9812.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9812.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9812.JPG",
     "points": [
-      { "name": "Tovább a 211-es ajtón át", "x": 50, "y": 50, "target": "labor_13A" },
-      { "name": "Vissza", "x": 50, "y": 85, "target": "labor_11B" }
+      { "name": "Tovább a 211-es ajtón át", "x": 51, "y": 64, "target": "labor_13A" },
+      { "name": "Vissza", "x": 50, "y": 90, "target": "labor_11B" }
     ],
     "info": "Nyíló tantermek: Nincs; Továbbhaladási irány: emeleti tablós folyosó"
   },
 
   "labor_12B": {
     "title": "Labor_emelet_szarny",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9813.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9813.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9813.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9813.JPG",
     "points": [
-      { "name": "Tovább a 217-es ajtón át", "x": 50, "y": 50, "target": "labor_14A" },
-      { "name": "Vissza", "x": 50, "y": 85, "target": "labor_12A" }
+      { "name": "Tovább a 217-es ajtón át", "x": 49, "y": 64, "target": "labor_14A" },
+      { "name": "Vissza", "x": 50, "y": 90, "target": "labor_12A" }
     ],
     "info": "Nyíló tantermek: Nincs; Továbbhaladási irány: emeleti tablós folyosó"
   },
 
   "labor_13A": {
     "title": "Labor_emelet_szarny",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9814.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9814.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9814.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9814.JPG",
     "points": [
-      { "name": "Tovább előre a folyosón", "x": 50, "y": 50, "target": "labor_14A" },
-      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_13B" }
+      { "name": "Tovább előre a folyosón", "x": 48, "y": 66, "target": "labor_14A" },
+      { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_13B" }
     ],
     "info": "Nyíló tantermek: L 114; Továbbhaladási irány: emeleti tablós folyosó"
   },
 
   "labor_13B": {
     "title": "Labor_emelet_szarny",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9815.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9815.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9815.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9815.JPG",
     "points": [
-      { "name": "Vissza az ajtón át", "x": 50, "y": 50, "target": "labor_12A" },
-      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_13A" }
+      { "name": "Vissza az ajtón át", "x": 49, "y": 62, "target": "labor_12A" },
+      { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_13A" }
     ],
     "info": "Nyíló tantermek: L 114; Továbbhaladási irány: vissza"
   },
 
   "labor_14A": {
     "title": "Labor_emelet_szarny",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9816.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9816.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9816.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9816.JPG",
     "points": [
-      { "name": "Tovább előre a folyosó vége felé", "x": 50, "y": 50, "target": "labor_15A" },
-      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_14B" }
+      { "name": "Tovább előre a folyosó vége felé", "x": 47, "y": 66, "target": "labor_15A" },
+      { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_14B" }
     ],
     "info": "Nyíló tantermek: L Múzeum; Továbbhaladási irány: folyosó vége"
   },
 
   "labor_14B": {
     "title": "Labor_emelet_szarny",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9817.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9817.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9817.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9817.JPG",
     "points": [
-      { "name": "Vissza", "x": 50, "y": 50, "target": "labor_13B" },
-      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_14A" }
+      { "name": "Vissza", "x": 49, "y": 66, "target": "labor_13B" },
+      { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_14A" }
     ],
     "info": "Nyíló tantermek: L 115; Továbbhaladási irány: vissza"
   },
 
   "labor_15A": {
     "title": "Labor_emelet_szarny_vege",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9818.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9818.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9818.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9818.JPG",
     "points": [
-      { "name": "Tovább a rácsos átjáró felé", "x": 65, "y": 50, "target": "labor_16A" },
-      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_15B" }
+      { "name": "Tovább a rácsos átjáró felé", "x": 56, "y": 64, "target": "labor_16A" },
+      { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_15B" }
     ],
     "info": "Nyíló tantermek: L 114; Továbbhaladási irány: lépcsőház / átjáró"
   },
 
   "labor_15B": {
     "title": "Labor_emelet_szarny_vege",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9819.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9819.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9819.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9819.JPG",
     "points": [
-      { "name": "Vissza", "x": 50, "y": 50, "target": "labor_14B" },
-      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_15A" }
+      { "name": "Vissza", "x": 51, "y": 66, "target": "labor_14B" },
+      { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_15A" }
     ],
     "info": "Nyíló tantermek: L 115; Továbbhaladási irány: vissza"
   },
 
   "labor_16A": {
     "title": "Labor_racsos_atjaro",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9820.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9820.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9820.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9820.JPG",
     "points": [
-      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_16B" },
-      { "name": "Vissza a folyosóra", "x": 25, "y": 85, "target": "labor_15B" }
+      { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_16B" },
+      { "name": "Vissza a folyosóra", "x": 22, "y": 78, "target": "labor_15B" }
     ],
     "info": "Nyíló tantermek: Nincs; Továbbhaladási irány: Rácsos lépcsőház"
   },
 
   "labor_16B": {
     "title": "Labor_racsos_atjaro_vege",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9821.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9821.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9821.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9821.JPG",
     "points": [
-      { "name": "Tovább a mosdók és a főszárny felé", "x": 50, "y": 85, "target": "labor_17A" },
-      { "name": "Vissza a rácsos átjáróhoz", "x": 25, "y": 50, "target": "labor_16A" }
+      { "name": "Tovább a mosdók és a főszárny felé", "x": 50, "y": 90, "target": "labor_17A" },
+      { "name": "Vissza a rácsos átjáróhoz", "x": 24, "y": 58, "target": "labor_16A" }
     ],
     "info": "Nyíló tantermek: Nincs; Továbbhaladási irány: folyosó vége / átjáró"
   },
 
   "labor_17A": {
     "title": "Labor_1emelet_eloter",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9822.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9822.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9822.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9822.JPG",
     "points": [
-      { "name": "Tovább az öltözőszekrényes folyosóra", "x": 50, "y": 50, "target": "labor_18A" },
-      { "name": "Megfordulás a mosdók felé", "x": 50, "y": 85, "target": "labor_17B" }
+      { "name": "Tovább az öltözőszekrényes folyosóra", "x": 47, "y": 64, "target": "labor_18A" },
+      { "name": "Megfordulás a mosdók felé", "x": 50, "y": 90, "target": "labor_17B" }
     ],
     "info": "Nyíló tantermek: L 101; Továbbhaladási irány: 1. emeleti folyosó"
   },
 
   "labor_17B": {
     "title": "Labor_1emelet_mosdok",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9823.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9823.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9823.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9823.JPG",
     "points": [
-      { "name": "Megfordulás a folyosó felé", "x": 50, "y": 85, "target": "labor_17A" }
+      { "name": "Megfordulás a folyosó felé", "x": 50, "y": 90, "target": "labor_17A" }
     ],
     "info": "Nyíló tantermek: L 101, Férfi mosdó; Továbbhaladási irány: Zsákutca (Vissza)"
   },
 
   "labor_18A": {
     "title": "Labor_1emelet_folyoso",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9824.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9824.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9824.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9824.JPG",
     "points": [
-      { "name": "Tovább előre a folyosón", "x": 50, "y": 50, "target": "labor_19A" },
-      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_18B" }
+      { "name": "Tovább előre a folyosón", "x": 47, "y": 65, "target": "labor_19A" },
+      { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_18B" }
     ],
     "info": "Nyíló tantermek: L 102; Továbbhaladási irány: 1. emeleti folyosó"
   },
 
   "labor_18B": {
     "title": "Labor_1emelet_folyoso",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9825.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9825.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9825.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9825.JPG",
     "points": [
-      { "name": "Vissza a mosdók felé", "x": 50, "y": 50, "target": "labor_17B" },
-      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_18A" }
+      { "name": "Vissza a mosdók felé", "x": 51, "y": 65, "target": "labor_17B" },
+      { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_18A" }
     ],
     "info": "Nyíló tantermek: Nincs (öltözőszekrények); Továbbhaladási irány: vissza"
   },
 
   "labor_19A": {
     "title": "Labor_1emelet_folyoso",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9826.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9826.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9826.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9826.JPG",
     "points": [
-      { "name": "Tovább a főlépcsőház felé", "x": 50, "y": 50, "target": "labor_20A" },
-      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_19B" }
+      { "name": "Tovább a főlépcsőház felé", "x": 46, "y": 64, "target": "labor_20A" },
+      { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_19B" }
     ],
     "info": "Nyíló tantermek: L 104, Női mosdó; Továbbhaladási irány: főlépcsőház"
   },
 
   "labor_19B": {
     "title": "Labor_1emelet_folyoso",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9827.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9827.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9827.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9827.JPG",
     "points": [
-      { "name": "Vissza", "x": 50, "y": 50, "target": "labor_18B" },
-      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_19A" }
+      { "name": "Vissza", "x": 49, "y": 66, "target": "labor_18B" },
+      { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_19A" }
     ],
     "info": "Nyíló tantermek: Nincs; Továbbhaladási irány: vissza"
   },
 
   "labor_20A": {
     "title": "Labor_1emelet_folepcsohaz",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9841.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9841.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9841.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9841.JPG",
     "points": [
-      { "name": "Megfordulás a folyosóra", "x": 50, "y": 85, "target": "labor_20B" }
+      { "name": "Megfordulás a folyosóra", "x": 50, "y": 90, "target": "labor_20B" }
     ],
     "info": "Nyíló tantermek: Nincs; Továbbhaladási irány: Főlépcsőház / Feliratos lépcső"
   },
 
   "labor_20B": {
     "title": "Labor_1emelet_folepcsohaz",
-    "images": {
-      "large": "../pictures/large/corridor/Labor/_MG_9842.JPG",
-      "medium": "../pictures/medium/corridor/Labor/_MG_9842.JPG",
-      "small": "../pictures/small/corridor/Labor/_MG_9842.JPG"
-    },
+    "image": "../pictures/large/corridor/Labor/_MG_9842.JPG",
     "points": [
-      { "name": "Vissza az 1. emeleti folyosóra", "x": 50, "y": 50, "target": "labor_19B" },
-      { "name": "Megfordulás a lépcsőház felé", "x": 50, "y": 85, "target": "labor_20A" }
+      { "name": "Vissza az 1. emeleti folyosóra", "x": 49, "y": 64, "target": "labor_19B" },
+      { "name": "Megfordulás a lépcsőház felé", "x": 50, "y": 90, "target": "labor_20A" }
     ],
     "info": "Nyíló tantermek: Nincs; Továbbhaladási irány: vissza az 1. emeleti folyosóra"
   }
