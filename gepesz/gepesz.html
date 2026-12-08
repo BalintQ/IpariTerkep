@@ -30,60 +30,86 @@
     <!-- ======== HEADER VÉGE ======== -->
 
     <!-- ======== ITT VAN AZ OLDAL SAJÁT TARTALMA ======== -->
-    <main>
-<!-- <body class="bg-light">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+      .irany-gomb {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        background-color: rgba(0, 0, 0, 0.7);
+        color: white;
+        border: 2px solid white;
+        border-radius: 30px;
+        padding: 6px 14px;
+        font-weight: bold;
+        font-size: 14px;
+        cursor: pointer;
+        transition: 0.2s;
+        z-index: 10;
+        white-space: nowrap;
+      }
+      .irany-gomb:hover {
+        background-color: #0d6efd;
+        transform: translate(-50%, -50%) scale(1.1);
+      }
+    </style>
+  </head>
+  <body class="bg-light">
 
-    <!-- 1. NAVBAR -->
+    <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
       <div class="container">
         <a class="navbar-brand fw-bold" href="#">Ipari Map</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#folyosoMenu">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
           <span class="navbar-toggler-icon"></span>
         </button>
-        <div class="collapse navbar-collapse" id="folyosoMenu">
+        <div class="collapse navbar-collapse" id="menu">
           <ul class="navbar-nav ms-auto">
             <li class="nav-item">
-              <a class="nav-link active" href="#">Gépész folyosó</a>
+              <a class="nav-link active" href="#">Gépész – SMC Közösségi</a>
             </li>
             <li class="nav-item">
-              <a class="nav-link" href="#">Vegyész folyosó</a>
-            </li>
-            <li class="nav-item">
-              <a class="nav-link" href="#">Infós folyosó</a>
+              <a class="nav-link" href="#">Főépület</a>
             </li>
           </ul>
         </div>
       </div>
     </nav>
 
+    <!-- TARTALOM -->
     <div class="container my-4">
       <div class="row g-4 align-items-start">
-        
+
+        <!-- KÖZÉP / BAL: Nagy kép a rárakott irányokkal -->
         <div class="col-12 col-lg-8">
           <div class="card shadow-sm">
-            <div class="card-body p-2 text-center">
-              <!-- Ide jön a gépész folyosó alaprajza/képe -->
-              <img src="./mintaképek/gigaaaa.jpg" id="terkep-kep" class="img-fluid rounded" alt="Gépész folyosó térkép">
+            <div class="card-body p-2">
+              <div class="position-relative">
+                <img src="" id="terkep-kep" class="img-fluid rounded w-100" alt="Gépész folyosó">
+                
+                <!-- Ide kerülnek az aktuális képhez tartozó nyilak -->
+                <div id="gombok-helye"></div>
+              </div>
             </div>
           </div>
         </div>
 
-
+        <!-- JOBB SZÉL: Infó doboz -->
         <div class="col-12 col-lg-4">
           <div class="card shadow-sm">
             <div class="card-header bg-primary text-white fw-bold">
               Helyszín információk
             </div>
             <div class="card-body">
-              <h5 class="card-title" id="terem-nev">Gépész folyosó</h5>
-              <p class="card-text text-muted" id="terem-leiras">
-                Kattints egy teremre vagy pontra a térképen a részletekért!
-              </p>
+              <h5 class="card-title" id="hely-cim">Betöltés...</h5>
+              <p class="card-text text-muted" id="hely-leiras"></p>
               <hr>
-              <ul class="list-group list-group-flush" id="terem-adatok">
-                <li class="list-group-item px-0"><strong>Szint:</strong> Földszint / 1. emelet</li>
-                <li class="list-group-item px-0"><strong>Termek:</strong> F002 - F024, Tanári</li>
-                <li class="list-group-item px-0"><strong>Megközelítés:</strong> Főbejárattól balra</li>
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item px-0">
+                  <strong>Jelenlegi kép:</strong> <span id="fajl-nev"></span>
+                </li>
+                <li class="list-group-item px-0">
+                  <strong>Szakasz:</strong> Gépész folyosó / SMC Közösségi tér
+                </li>
               </ul>
             </div>
           </div>
@@ -92,8 +118,101 @@
       </div>
     </div>
 
-    <!-- Bootstrap 5 JS (a mobilos menügombhoz kell) -->
+    <!-- =============================================================== -->
+    <!-- IDE ÍRJÁTOK BE A KÉPEKET ÉS AZ ÚTVONALAKAT (EGYSZERŰ JSON)      -->
+    <!-- =============================================================== -->
+    <script id="adatok" type="application/json">
+    {
+      "9874": {
+        "cim": "Kezdőpont",
+        "leiras": "Innen indul a bejárás. Kattints a képen a nyílra!",
+        "merre": [
+          { "szoveg": "⬆ Előre", "x": 50, "y": 60, "kep": 9847 }
+        ]
+      },
+
+      "9847": {
+        "cim": "Folyosó bejárat",
+        "leiras": "Innen indul a gépész folyosó. Válassz irányt a képen!",
+        "merre": [
+          { "szoveg": "⬆ Tovább egyenesen", "x": 50, "y": 60, "kep": 9852 },
+          { "szoveg": "➡ Jobbra (SMC tér)", "x": 80, "y": 65, "kep": 9870 },
+          { "szoveg": "⬇ Vissza", "x": 50, "y": 88, "kep": 9874 }
+        ]
+      },
+
+      "9852": {
+        "cim": "Folyosó szakasz 2.",
+        "leiras": "Haladsz tovább a tantermek mellett.",
+        "merre": [
+          { "szoveg": "⬆ Előre", "x": 50, "y": 55, "kep": 9861 },
+          { "szoveg": "⬅ Balra (Terem)", "x": 20, "y": 60, "kep": 9855 },
+          { "szoveg": "⬇ Vissza", "x": 50, "y": 88, "kep": 9847 }
+        ]
+      },
+
+      "9870": {
+        "cim": "SMC Közösségi tér",
+        "leiras": "Pihenő és közösségi zóna.",
+        "merre": [
+          { "szoveg": "⬅ Vissza a folyosóra", "x": 30, "y": 85, "kep": 9847 }
+        ]
+      }
+    }
+    </script>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      const mappa = "../pictures/large/corridor/Gepesz_SMC_Kozossegi";
+      const kezdoKep = 9874;
+
+      const terkepAdatok = JSON.parse(document.getElementById("adatok").textContent);
+
+      const kepElem = document.getElementById("terkep-kep");
+      const gombokHelye = document.getElementById("gombok-helye");
+      const cimElem = document.getElementById("hely-cim");
+      const leirasElem = document.getElementById("hely-leiras");
+      const fajlElem = document.getElementById("fajl-nev");
+
+      function ugrasKepre(kepSzam) {
+        const fajl = `_MG_${kepSzam}.JPG`;
+        kepElem.src = `${mappa}/${fajl}`;
+        fajlElem.textContent = fajl;
+        gombokHelye.innerHTML = "";
+
+        const adat = terkepAdatok[kepSzam];
+
+        if (adat) {
+          cimElem.textContent = adat.cim;
+          leirasElem.textContent = adat.leiras;
+
+          adat.merre.forEach(nyil => {
+            const gomb = document.createElement("button");
+            gomb.className = "irany-gomb shadow";
+            gomb.textContent = nyil.szoveg;
+            gomb.style.left = nyil.x + "%";
+            gomb.style.top = nyil.y + "%";
+
+            gomb.addEventListener("click", () => ugrasKepre(nyil.kep));
+            gombokHelye.appendChild(gomb);
+          });
+        } else {
+          cimElem.textContent = `Kép: ${kepSzam}`;
+          leirasElem.textContent = "Ehhez a képhez még nincsenek irányok megadva a JSON-ben.";
+        }
+      }
+
+      // Kattintás-segítő: konzolba (F12) kiírja a kész JSON sort!
+      kepElem.addEventListener("click", (e) => {
+        const rect = kepElem.getBoundingClientRect();
+        const x = Math.round(((e.clientX - rect.left) / rect.width) * 100);
+        const y = Math.round(((e.clientY - rect.top) / rect.height) * 100);
+        console.log(`{ "szoveg": "⬆ Irány", "x": ${x}, "y": ${y}, "kep": 9847 },`);
+      });
+
+      ugrasKepre(kezdoKep);
+    </script>
+  </body>
     </main>
 
     <!-- ======== FOOTER (másold változtatás nélkül) ======== -->
