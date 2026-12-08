@@ -1,0 +1,40 @@
+{
+    "labor_1A": {
+    "title": "Labor_2emelet_vege",
+    "image": "../pictures/large/corridor/Labor/_MG_9789.JPG",
+    "points": [
+      { "name": "Tovább a labor szárnyon", "x": 50, "y": 50, "target": "labor_2A" },
+      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_1B" }
+    ],
+    "info": "Nyíló tantermek: Nincs terem; Továbbhaladási irány: labor második emelet"
+  },
+
+  "labor_1B": {
+    "title": "Labor_2emelet_vege",
+    "image": "../pictures/large/corridor/Labor/_MG_9790.JPG",
+    "points": [
+      { "name": "Megfordulás (Tovább a folyosón)", "x": 50, "y": 85, "target": "labor_1A" }
+    ],
+    "info": "Nyíló tantermek: L 103; Továbbhaladási irány: Zsákutca (Vissza)"
+  },
+
+  "labor_2A": {
+    "title": "Labor",
+    "image": "../pictures/large/corridor/Labor/_MG_9791.JPG",
+    "points": [
+      { "name": "Tovább előre", "x": 50, "y": 50, "target": "labor_3A" },
+      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_2B" }
+    ],
+    "info": "Nyíló tantermek: L 105; Továbbhaladási irány: labor második emelet"
+  },
+
+  "labor_2B": {
+    "title": "Labor",
+    "image": "../pictures/large/corridor/Labor/_MG_9792.JPG",
+    "points": [
+      { "name": "Vissza a folyosó vége felé", "x": 50, "y": 50, "target": "labor_1B" },
+      { "name": "Megfordulás", "x": 50, "y": 85, "target": "labor_2A" }
+    ],
+    "info": "Nyíló tantermek: L 106; Továbbhaladási irány: vissza a folyosó vége felé"
+  }
+}
