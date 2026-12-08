@@ -3,32 +3,95 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#172d46">
     <title>Ipari MAP – H szárny</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
-        <img src="alap/ipari_logo.svg" alt="Ipari logó">
-        <h1>Ipari MAP – H szárny</h1>
-    </header>
-    <main>
-        <h2 id="cim"></h2>
+
+<header class="fejlec">
+    <img src="alap/ipari_logo.svg" alt="Ipari logó">
+    <div>
+        <h1>Ipari MAP</h1>
+        <p>H szárny – virtuális épületbejárás</p>
+    </div>
+</header>
+
+<main>
+    <section class="nezetvalto">
+        <button class="nezet aktiv" data-nezet="seta">Virtuális séta</button>
+        <button class="nezet" data-nezet="terkep">Alaprajz</button>
+        <button class="nezet" data-nezet="helyek">Helyszínek</button>
+    </section>
+
+    <section id="seta" class="oldal aktiv">
+        <h2 id="cim">Betöltés...</h2>
+
         <div class="kepkeret">
-            <img id="kep" alt="">
+            <img id="kep" alt="Aktuális helyszín">
             <div id="pontok"></div>
         </div>
-        <div class="gombok">
-            <button id="vissza" onclick="visszalep()">Vissza</button>
-            <button onclick="megnyit('start')">Kezdőpont</button>
+
+        <div class="seta-gombok">
+            <button id="vissza" onclick="visszalep()">← Vissza</button>
+            <button onclick="megnyit('start')">⌂ Kezdőpont</button>
+            <button onclick="elozmenyekTorlese()">Útvonal törlése</button>
         </div>
+
         <p id="info"></p>
-        <h3>Helyszínek</h3>
-        <input type="search" id="kereses" placeholder="Keresés..." aria-label="Helyszín keresése" oninput="listaFrissit()">
+
+        <div class="allapot">
+            <span id="szint"></span>
+            <span id="helyszam"></span>
+        </div>
+
+        <h3>Előzmények</h3>
+        <div id="elozmenyLista"></div>
+    </section>
+
+    <section id="terkep" class="oldal">
+        <h2>H szárny – emeleti térkép</h2>
+        <p class="leiras">
+            Válassz emeletet, majd kattints egy helyiségre.
+            Az ábra sematikus, nem méretarányos alaprajz.
+        </p>
+
+        <div class="emeletvalaszto">
+            <button onclick="emeletValt(0)">Földszint</button>
+            <button onclick="emeletValt(1)">I. emelet</button>
+            <button onclick="emeletValt(2)">II. emelet</button>
+        </div>
+
+        <div id="terkepTartalom"></div>
+    </section>
+
+    <section id="helyek" class="oldal">
+        <h2>Helyszínkereső</h2>
+
+        <input
+            type="search"
+            id="kereses"
+            placeholder="Teremszám vagy helyiség neve..."
+            aria-label="Helyszín keresése"
+            oninput="listaFrissit()">
+
+        <div class="szurok">
+            <button onclick="szuroValt('mind')">Mind</button>
+            <button onclick="szuroValt('0')">Földszint</button>
+            <button onclick="szuroValt('1')">I. emelet</button>
+            <button onclick="szuroValt('2')">II. emelet</button>
+        </div>
+
         <div id="lista"></div>
-        <p>A további helyszínek később lesznek elérhetők.</p>
-    </main>
-    <footer>Veszprémi SZC Ipari Technikum</footer>
-    <script src="data.js"></script>
-    <script src="script.js"></script>
+    </section>
+</main>
+
+<footer>
+    Veszprémi SZC Ipari Technikum
+    <span>Ipari MAP – H szárny</span>
+</footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
