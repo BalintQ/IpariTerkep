@@ -1,33 +1,57 @@
 
-const Iszarny = {
-    start:{
+const Kulso = {
+    fobejarat:{
         title: 'Főbejárat',
         image: '../pictures/large/corridor/I_szarny/_MG_9752.JPG',
-        points: [
-            { name: 'Menjé ki', x: 48, y: 50, target: 'tanari_parkolo' },
-            { name: 'Megfordul', x: 50, y: 80, target: 'belsoudvar_I' },
-        ]
-    },
-
-    tanari_parkolo:{
-        title: 'Tanári Parkoló',
-        image: '../pictures/large/corridor/I_szarny/_MG_9752.JPG',
-        points: [
-            { name: 'Menjé ki', x: 48, y: 50, target: 'tanari_parkolo' },
-            { name: 'Megfordul', x: 50, y: 80, target: 'belsoudvar_I' },
-        ]
-    },
-    labor_kijarat:{
-        title: 'Labor kijárat',
-        image: '../pictures/large/corridor/Labor/_MG_9802.JPG',
         points: [
             { name: '', x: 48, y: 50, target: '' },
             { name: '', x: 50, y: 80, target: '' },
         ]
     },
-    masik_labor_kijarat:{
-        title: 'Labor kijárat',
-        image: '../pictures/large/corridor/Labor/_MG_9803.JPG',
+
+    i_szarny_bejarat:{
+        title: 'I szárny bejárat',
+        image: '../pictures/large/corridor/I_szarny/_MG_9752.JPG',
+        points: [
+            { name: '', x: 48, y: 50, target: '' },
+            { name: '', x: 50, y: 80, target: '' },
+        ]
+    },
+    l_szarny_bejarat:{
+        title: 'Labor szárny bejárat',
+        image: '../pictures/large/corridor/Labor/x.JPG',
+        points: [
+            { name: '', x: 48, y: 50, target: '' },
+            { name: '', x: 50, y: 80, target: '' },
+        ]
+    },
+    labor_folyoso_bejarat:{
+        title: 'Labor folyosó bejárat',
+        image: '../pictures/large/corridor/Labor/x.JPG',
+        points: [
+            { name: '', x: 48, y: 50, target: '' },
+            { name: '', x: 50, y: 80, target: '' },
+        ]
+    },
+        h_szarny_bejarat:{
+        title: 'H szárny bejárat',
+        image: '../pictures/large/corridor/Labor/x.JPG',
+        points: [
+            { name: '', x: 48, y: 50, target: '' },
+            { name: '', x: 50, y: 80, target: '' },
+        ]
+    },
+        szeles_folyoso_bejarat:{
+        title: 'Széles folyosó bejárat',
+        image: '../pictures/large/corridor/Labor/x.JPG',
+        points: [
+            { name: '', x: 48, y: 50, target: '' },
+            { name: '', x: 50, y: 80, target: '' },
+        ]
+    },
+        gepesz_folyoso_bejarat:{
+        title: 'Gépész folyosó bejárat',
+        image: '../pictures/large/corridor/Labor/x.JPG',
         points: [
             { name: '', x: 48, y: 50, target: '' },
             { name: '', x: 50, y: 80, target: '' },
@@ -39,15 +63,15 @@ const Iszarny = {
 let photo = document.getElementById('photo');
 let points = document.getElementById('points');
 
-let helyzet = 'start';
+let helyzet = 'fobejarat';
 
 const General=(id)=>{
-    if (!Iszarny[id]){
+    if (!Kulso[id]){
         return
     }
     else{
     helyzet = id;
-    let helyszin = Iszarny[id];
+    let helyszin = Kulso[id];
     photo.src = helyszin.image;
     photo.alt = helyszin.title;
     points.innerHTML = '';
@@ -78,4 +102,4 @@ const General=(id)=>{
 }   
 }
 
-General('start');
+General('fobejarat');
