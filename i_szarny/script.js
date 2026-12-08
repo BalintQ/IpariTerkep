@@ -68,6 +68,8 @@ const General = (id) => {
     }
 }
 
+
+
 infoBtn.addEventListener('click', () => {
     if (!Iszarny || !Iszarny[helyzet]) return;
 
@@ -79,5 +81,5 @@ infoBtn.addEventListener('click', () => {
     }
 });
 
-getIszarny();
 
+getIszarny();
