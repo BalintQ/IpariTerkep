@@ -96,6 +96,36 @@ html {
     font-weight: 700;
 }
 
+.info-tartalom {
+    display: none;
+    position: absolute;
+    top: 65px;
+    right: 15px;
+    width: 280px;
+    max-width: calc(100% - 30px);
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    background-color: #174c36;
+    color: white;
+    font-family: Montserrat, Arial, sans-serif;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+    margin: 0;
+}
+
+
+.info-tartalom:focus::after {
+    left: 110%;
+    top: 0;
+    width: 200px;
+    padding: 6px;
+    border: 1px solid #ccc;
+    background: #fff;
+    text-align: left;
+}
+
+
 .info-modal {
     display: none;
     position: fixed;
@@ -113,11 +143,15 @@ html {
     display: block;
 }
 
-main{
+main {
+    display: flex;
+    flex: 1;
     justify-content: center;
     align-items: center;
+    gap: 30px;
     padding: 20px;
 }
+
 
 .map {
     position: relative;
@@ -132,7 +166,7 @@ main{
     height: auto;
     border-radius: 35px;
     box-shadow: rgba(0, 0, 0, 1) 0px 10px 36px 0px,
-                rgba(0, 0, 0, 1) 0px 0px 0px 1px;
+        rgba(0, 0, 0, 1) 0px 0px 0px 1px;
 }
 
 #points {
@@ -204,7 +238,8 @@ main{
     #photo {
         border-radius: 20px;
     }
-    main{
+
+    main {
         padding: 10px;
         display: flex;
         flex: 1;
@@ -215,8 +250,22 @@ main{
 }
 
 
+@media (max-width: 768px) {
+    main {
+        flex-direction: column;
+    }
+
+    .map {
+        width: 100%;
+    }
+
+    .info-tartalom {
+        width: 100%;
+    }
+}
+
 @media (max-width: 576px) {
-    main{
+    main {
         padding: 10px;
         display: flex;
         flex: 1;
@@ -224,6 +273,7 @@ main{
         align-items: center;
         padding: 20px;
     }
+
     .map {
         width: 100%;
     }
