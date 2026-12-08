@@ -1,59 +1,219 @@
-const elerheto = ['start', 'eloszoba', 'udvarajto', 'folyoso0', 'lepcso1', 'atjaro', 'lepcsoLe0', 'atjaroVissza', 'szekrenyes', 'h002', 'szekrenyesVissza', 'lepcsoFel0', 'h011sarok', 'h011'];
 let aktualis = 'start';
 let elozmenyek = [];
+let aktualisEmelet = 0;
+let aktivSzuro = 'mind';
+
+const elerheto = Object.keys(helyszinek);
 
 function megnyit(id) {
-    if (!elerheto.includes(id)) return;
-    if (id != aktualis) elozmenyek.push(aktualis);
+    if (!helyszinek[id]) return;
+
+    if (id !== aktualis) {
+        elozmenyek.push(aktualis);
+    }
+
     aktualis = id;
     megjelenit();
 }
 
 function megjelenit() {
-    let hely = helyszinek[aktualis];
-    document.getElementById('cim').textContent = hely.title;
-    document.getElementById('info').textContent = hely.info;
-    let kep = document.getElementById('kep');
-    kep.src = hely.image;
-    kep.alt = hely.title;
-    let pontok = document.getElementById('pontok');
+    const hely = helyszinek[aktualis];
+    if (!hely) return;
+
+    document.getElementById('cim').textContent =
+        hely.title;
+
+    document.getElementById('info').textContent =
+        hely.info;
+
+    document.getElementById('kep').src =
+        hely.image;
+
+    document.getElementById('kep').alt =
+        hely.title;
+
+    document.getElementById('szint').textContent =
+        'Szint: ' + hely.szint + '. emelet'
+            .replace('0. emelet', 'Földszint');
+
+    document.getElementById('helyszam').textContent =
+        'Helyszín: ' + (elerheto.indexOf(aktualis) + 1)
+        + ' / ' + elerheto.length;
+
+    const pontok = document.getElementById('pontok');
     pontok.innerHTML = '';
-    for (let i = 0; i < hely.points.length; i++) {
-        let pont = hely.points[i];
-        if (!elerheto.includes(pont.target)) continue;
-        let gomb = document.createElement('button');
+
+    hely.points.forEach(pont => {
+        if (!helyszinek[pont.target]) return;
+
+        const gomb = document.createElement('button');
         gomb.className = 'pont';
         gomb.textContent = pont.name;
         gomb.style.left = pont.x + '%';
         gomb.style.top = pont.y + '%';
-        gomb.onclick = function() { megnyit(pont.target); };
+
+        gomb.onclick = () => megnyit(pont.target);
+
         pontok.appendChild(gomb);
-    }
-    document.getElementById('vissza').disabled = elozmenyek.length == 0;
+    });
+
+    document.getElementById('vissza').disabled =
+        elozmenyek.length === 0;
+
+    eloZmenyekFrissit();
     listaFrissit();
+    terkepFrissit();
 }
 
 function visszalep() {
-    if (elozmenyek.length == 0) return;
+    if (!elozmenyek.length) return;
+
     aktualis = elozmenyek.pop();
     megjelenit();
 }
 
-function listaFrissit() {
-    let lista = document.getElementById('lista');
-    let keres = document.getElementById('kereses').value.toLowerCase();
-    lista.innerHTML = '';
-    for (let i = 0; i < elerheto.length; i++) {
-        let id = elerheto[i];
-        let hely = helyszinek[id];
-        if (!hely.title.toLowerCase().includes(keres)) continue;
-        let gomb = document.createElement('button');
-        gomb.textContent = hely.title;
-        if (id == aktualis) gomb.className = 'aktiv';
-        gomb.onclick = function() { megnyit(id); };
-        lista.appendChild(gomb);
-    }
-    if (lista.children.length == 0) lista.textContent = 'Nincs találat.';
+function elozmenyekTorlese() {
+    elozmenyek = [];
+    megjelenit();
 }
+
+function eloZmenyekFrissit() {
+    const lista = document.getElementById('elozmenyLista');
+    lista.innerHTML = '';
+
+    [...elozmenyek].reverse().forEach(id => {
+        const gomb = document.createElement('button');
+        gomb.textContent = helyszinek[id].title;
+        gomb.onclick = () => megnyit(id);
+        lista.appendChild(gomb);
+    });
+
+    if (!elozmenyek.length) {
+        lista.textContent = 'Még nincs navigációs előzmény.';
+    }
+}
+
+function szuroValt(szuro) {
+    aktivSzuro = szuro;
+    listaFrissit();
+}
+
+function listaFrissit() {
+    const lista = document.getElementById('lista');
+    const keres = document.getElementById('kereses')
+        .value.toLocaleLowerCase('hu');
+
+    lista.innerHTML = '';
+
+    elerheto.forEach(id => {
+        const hely = helyszinek[id];
+
+        const szoveg = (
+            hely.title + ' ' + hely.info
+        ).toLocaleLowerCase('hu');
+
+        if (!szoveg.includes(keres)) return;
+
+        if (
+            aktivSzuro !== 'mind' &&
+            String(hely.szint) !== aktivSzuro
+        ) return;
+
+        const gomb = document.createElement('button');
+
+        gomb.textContent = hely.title;
+
+        if (id === aktualis) {
+            gomb.classList.add('aktiv');
+        }
+
+        gomb.onclick = () => {
+            megnyit(id);
+            nezetValt('seta');
+        };
+
+        lista.appendChild(gomb);
+    });
+
+    if (!lista.children.length) {
+        lista.textContent = 'Nincs találat.';
+    }
+}
+
+function emeletValt(szint) {
+    aktualisEmelet = szint;
+    terkepFrissit();
+}
+
+function terkepFrissit() {
+    const tartalom =
+        document.getElementById('terkepTartalom');
+
+    if (!tartalom) return;
+
+    tartalom.innerHTML = '';
+
+    const helyek = elerheto.filter(id =>
+        helyszinek[id].szint === aktualisEmelet
+    );
+
+    if (!helyek.length) {
+        tartalom.textContent =
+            'Ezen az emeleten még nincs elérhető helyszín.';
+        return;
+    }
+
+    helyek.forEach(id => {
+        const hely = helyszinek[id];
+
+        const gomb = document.createElement('button');
+        gomb.className = 'terem';
+
+        if (id === aktualis) {
+            gomb.classList.add('aktiv');
+        }
+
+        const nev = document.createElement('strong');
+        nev.textContent = hely.title;
+
+        const leiras = document.createElement('small');
+        leiras.textContent = 'Megnyitás';
+
+        gomb.appendChild(nev);
+        gomb.appendChild(leiras);
+
+        gomb.onclick = () => {
+            megnyit(id);
+            nezetValt('seta');
+        };
+
+        tartalom.appendChild(gomb);
+    });
+}
+
+function nezetValt(nezet) {
+    document.querySelectorAll('.oldal').forEach(elem => {
+        elem.classList.toggle(
+            'aktiv',
+            elem.id === nezet
+        );
+    });
+
+    document.querySelectorAll('.nezet').forEach(gomb => {
+        gomb.classList.toggle(
+            'aktiv',
+            gomb.dataset.nezet === nezet
+        );
+    });
+
+    if (nezet === 'terkep') terkepFrissit();
+    if (nezet === 'helyek') listaFrissit();
+}
+
+document.querySelectorAll('.nezet').forEach(gomb => {
+    gomb.addEventListener('click', () => {
+        nezetValt(gomb.dataset.nezet);
+    });
+});
 
 megjelenit();
