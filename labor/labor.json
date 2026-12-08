@@ -110,6 +110,7 @@
       { "name": "Vissza", "x": 30, "y": 42, "target": "labor_7A" }
     ],
     "info" : "Nyíló tantermek: L 110; Továbbhaladási irány: kijárat"
+
   },
 
   "labor_7A" : {
@@ -300,6 +301,7 @@
       { "name": "Vissza", "x": 30, "y": 42, "target": "labor_16A" }
     ],
     "info" : "Nyíló tantermek: L 110; Továbbhaladási irány: kijárat"
+
   }
 
 }
