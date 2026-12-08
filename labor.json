@@ -262,6 +262,44 @@
       { "name": "Vissza", "x": 30, "y": 42, "target": "labor_14A" }
     ],
     "info" : "Nyíló tantermek: L 110; Továbbhaladási irány: kijárat"
+  },
+
+  "labor_15A" : {
+    "title": "Labor",
+    "image": "../pictures/large/corridor/Labor/_MG_9818.JPG",
+    "points": [
+      { "name": "Labor", "x": 30, "y": 42, "target": "labor_13B" }
+    ],
+    "info" : "Nyíló tantermek: Nincs; Továbbhaladási irány: lépcsőn lefele"
+  },
+
+  "labor_15B" : {
+    "title": "Labor",
+    "image": "../pictures/large/corridor/Labor/_MG_9819.JPG",
+    "points": [
+      { "name": "Labor", "x": 30, "y": 42, "target": "labor_14B" },
+      { "name": "Vissza", "x": 30, "y": 42, "target": "labor_15A" }
+    ],
+    "info" : "Nyíló tantermek: L 110; Továbbhaladási irány: kijárat"
+  },
+
+    "labor_16A" : {
+    "title": "Labor",
+    "image": "../pictures/large/corridor/Labor/_MG_9820.JPG",
+    "points": [
+      { "name": "Labor", "x": 30, "y": 42, "target": "labor_14B" }
+    ],
+    "info" : "Nyíló tantermek: Nincs; Továbbhaladási irány: lépcsőn lefele"
+  },
+
+  "labor_16B" : {
+    "title": "Labor",
+    "image": "../pictures/large/corridor/Labor/_MG_9821.JPG",
+    "points": [
+      { "name": "Labor", "x": 30, "y": 42, "target": "labor_15B" },
+      { "name": "Vissza", "x": 30, "y": 42, "target": "labor_16A" }
+    ],
+    "info" : "Nyíló tantermek: L 110; Továbbhaladási irány: kijárat"
   }
 
 }
