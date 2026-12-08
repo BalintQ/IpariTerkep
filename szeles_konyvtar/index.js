@@ -5,9 +5,11 @@ const main = byID("main")
 
 let folyosoData = null;
 
-function loadImage(image)
+function loadImage(image, id)
 {
-    container.style.backgroundImage = `url("/${image.image}")`;
+    if (image == undefined) localStorage.setItem("lastPlace", Object.keys(folyosoData)[0])
+    else localStorage.setItem("lastPlace", id);
+    container.style.backgroundImage = `url("${image.image}")`;
     container.innerHTML = "";
     image.points.forEach(p => container.innerHTML += `
         <button
@@ -20,7 +22,7 @@ function loadImage(image)
     container.querySelectorAll("button").forEach(b =>
         b.addEventListener('click', () => {
             console.log(folyosoData[`${b.dataset.href}`])
-            loadImage(folyosoData[b.dataset.href]);
+            loadImage(folyosoData[b.dataset.href], b.dataset.href);
         })
     )
 }
@@ -28,8 +30,8 @@ function loadImage(image)
 function loadData(data)
 {
     folyosoData = data;
-    let first = data[Object.keys(data)[0]];
-    loadImage(first);
+    const key = localStorage.getItem("lastPlace") ?? Object.keys(data)[0]
+    loadImage(data[key]);
 }
 
 fetch("/szeles_konyvtar/temp_database.json")
