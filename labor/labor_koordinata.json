@@ -147,7 +147,8 @@
     },
     "points": [
       { "name": "Tovább a lépcsőházhoz", "x": 76, "y": 58, "target": "labor_6A" },
-      { "name": "Vissza a 2. emeleti labor folyosóra", "x": 50, "y": 90, "target": "labor_5B" }
+      { "name": "Vissza a 2. emeleti labor folyosóra", "x": 50, "y": 90, "target": "labor_5B" },
+      { "name": "Tovább az F felé", "x": 8, "y": 55, "target": "labor_14A" }
     ],
     "info": "Nyíló tantermek: Nincs (öltözőszekrények); Továbbhaladási irány: lépcsőház"
   },
@@ -188,7 +189,7 @@
       "small": "../pictures/small/corridor/Labor/_MG_9802.JPG"
     },
     "points": [
-      { "name": "Megfordulás a kijáratok felé", "x": 50, "y": 90, "target": "labor_7B" }
+      { "name": "Megfordulás a kijáratok felé", "x": 50, "y": 90, "target": "kell a kép" } 
     ],
     "info": "Nyíló tantermek: Nincs; Továbbhaladási irány: Főbejárat / Kijárat"
   },
