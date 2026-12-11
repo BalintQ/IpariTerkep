@@ -59,7 +59,7 @@
         let Labor;
         const getLabor = async () => {
             try {
-                let response = await fetch("./labor_proba.json");
+                let response = await fetch("./labor_koordinata.json");
                 if (response.ok) {
                     Labor = await response.json();
                     console.log(Labor);
@@ -73,7 +73,7 @@
         const Altalanos = (helyzet) => {
             let terkep = document.getElementById("terkep");
             let photo = document.getElementById("photo");
-            photo.src = Labor[helyzet].image;
+            photo.src = Labor[helyzet].images.large;
 
             let helyszin = Labor[helyzet];
             let points = document.getElementById("points");
