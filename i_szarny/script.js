@@ -31,6 +31,17 @@ let infoText = document.getElementById("info-text")
 
 let helyzet = "start";
 
+const KepBetoltes = () => {
+    let helyszin = Iszarny[helyzet];
+
+    if (window.innerWidth <= 768) {
+        photo.src = helyszin.image.replace("/medium/", "/small/");
+    }
+    else {
+        photo.src = helyszin.image;
+    }
+}
+
 const General = (id) => {
     if (!Iszarny[id]) {
         return
@@ -38,17 +49,26 @@ const General = (id) => {
     else {
         helyzet = id;
         let helyszin = Iszarny[id];
-        photo.src = helyszin.image;
+        KepBetoltes();
         photo.alt = helyszin.title;
         points.innerHTML = '';
         infoText.style.display = 'none';
         infoText.textContent = helyszin.info;
+        let hasznaltIkonok = [];
 
         for (const elem of helyszin.points) {
             let point = document.createElement('img');
-            point.src = icons[Math.floor(Math.random() * icons.length)];
-            point.className = "point-icon";
-            point.className = 'point';
+            if (hasznaltIkonok.length == icons.length) {
+                hasznaltIkonok = [];
+            }
+            let random = Math.floor(Math.random() * icons.length);
+            while (hasznaltIkonok.includes(icons[random])) {
+                random = Math.floor(Math.random() * icons.length);
+            }
+
+            hasznaltIkonok.push(icons[random]);
+            point.src =icons[random];
+            point.className = "point";
             point.style.left = elem.x + '%';
             point.style.top = elem.y + '%';
             point.title = elem.name;
@@ -68,9 +88,7 @@ const General = (id) => {
     }
 }
 
-
-
-infoBtn.addEventListener('click', () => {
+infoButton.addEventListener('click', () => {
     if (!Iszarny || !Iszarny[helyzet]) return;
 
     if (infoText.style.display === 'none') {
@@ -83,3 +101,9 @@ infoBtn.addEventListener('click', () => {
 
 
 getIszarny();
+
+window.addEventListener("resize", () => {
+    if (Iszarny) {
+        KepBetoltes();
+    }
+});
