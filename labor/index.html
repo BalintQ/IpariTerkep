@@ -1,59 +1,130 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hu">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IpariMAP</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@500;600&display=swap">
-    <link rel="stylesheet" href="ipari-kozos.css">
-    <style>
-        body {
-            background-image: url(./sajatimg/hatter.jpg);
-            background-repeat: repeat;
-        
-        }
-        #terkep {
-            position: relative;
-            max-width: 1100px;
-            margin: 24px auto;
-            border-radius: 16px;
-            overflow: hidden;
-        }
-        #photo {
-            display: block;
-            width: 100%;
-            height: auto;
-            border-radius: 16px;
-        }
-        main {
-            padding-bottom: 80px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IpariMAP</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="stylesheet" href="https://googleapis.com">
+  <link rel="stylesheet" href="ipari-kozos.css">
+  <style>
+    body {
+      background-image: url(./sajatimg/hatter.jpg);
+      background-repeat: repeat;
+    }
+
+    #terkep {
+      position: relative;
+      max-width: 1100px;
+      margin: 24px auto;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+    }
+
+    #photo {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+   
+    #points {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+
+    #points button {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      margin: 0;
+      border-radius: 50%;
+      background-color: rgba(255, 255, 255, 0.92);
+      border: 3px solid #0b3944; 
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+
+    #points button::after {
+      content: "";
+      width: 14px;
+      height: 14px;
+      background-color: #0b3944;
+      border-radius: 50%;
+    }
+
+    #points button:hover {
+      transform: translate(-50%, -50%) scale(1.18);
+      background-color: #ffffff;
+    }
+
+    
+    #points button span {
+      position: absolute;
+      bottom: 46px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      background-color: rgba(11, 57, 68, 0.92);
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-family: 'Barlow', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      pointer-events: none;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    
+    #points button span::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      border-width: 6px;
+      border-style: solid;
+      border-color: rgba(11, 57, 68, 0.92) transparent transparent transparent;
+    }
+  </style>
 </head>
 <body>
-    <header>
-        <div class="logo">
-            <img src="../fooldoal/ipari_logo.svg" alt="Ipari logó">
-        </div>
-        <h1>Ipari MAP</h1>
-        <a class="back" href="../fooldoal/sablon.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M10 3L5 8l5 5" />
-            </svg>Vissza a főoldalra</a>
-    </header>
-    <main>
+  <header>
+    <div class="logo">
+      <img src="../fooldoal/ipari_logo.svg" alt="Ipari logó">
+    </div>
+    <h1>Ipari MAP</h1>
+    <a class="back" href="../fooldoal/sablon.html">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 3L5 8l5 5" />
+      </svg>Vissza a főoldalra
+    </a>
+  </header>
 
-        <div id="terkep">
-            <img id="photo" alt="Interaktív iskolai kép">
-            <div id="points"></div>
-            <div id="infoBtn">i</div>
-        </div>
+  <main>
+    <div id="terkep">
+      <img id="photo" alt="Interaktív iskolai kép">
+      <div id="points"></div>
+      <div id="infoBtn">i</div>
+    </div>
+  </main>
 
-    </main>
-    <footer>
-        <p>&copy; 2026 • Veszprémi Szakképzési Centrum Ipari Technikum</p>
-    </footer>
+  <footer>
+    <p>&copy; 2026 • Veszprémi Szakképzési Centrum Ipari Technikum</p>
+  </footer>
 
     <script>
         let Labor;
@@ -75,30 +146,27 @@
             let photo = document.getElementById("photo");
             photo.src = Labor[helyzet].images.large;
 
-            let helyszin = Labor[helyzet];
             let points = document.getElementById("points");
             points.innerHTML = "";
+
             for (let point of helyszin.points) {
-                let pointElement = document.createElement("button");
-                pointElement.style.left = point.x + "%";
-                pointElement.style.top = point.y + "%";
+            let pointElement = document.createElement("button");
+            pointElement.style.left = point.x + "%";
+            pointElement.style.top = point.y + "%";
 
-                let pointText = document.createElement("div");
-                pointText.style.left = point.x + "%";
-                pointText.style.top = point.y + "%";
-                pointText.textContent = point.name;
+            let pointText = document.createElement("span");
+            pointText.textContent = point.name;
 
-                points.append(pointText, pointElement);
+            pointElement.appendChild(pointText);
+            points.appendChild(pointElement);
 
-                pointElement.addEventListener("click", () => {
-                    Altalanos(point.target);
-                });
-            }
-            console.log(helyszin);
-        }
+            pointElement.addEventListener("click", () => {
+            Altalanos(point.target);
+        });
+      }
+    }
 
-        getLabor();
-    </script>
-
+    getLabor();
+  </script>
 </body>
 </html>
