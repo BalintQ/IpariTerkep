@@ -16,6 +16,7 @@ main {
 
 #image {
     position: relative;
+    display: flex;
     aspect-ratio: 3 / 2;
     background-image: url("https://placehold.co/600x400");
     background-repeat: no-repeat;
@@ -25,6 +26,12 @@ main {
     height: auto;
 }
 
+#container {
+    flex-grow: 1;
+    margin: 16px;
+    position: relative;
+}
+
 button {
     position: absolute;
     border: 1px solid white;
@@ -32,7 +39,7 @@ button {
     border-radius: 50%;
     width: 32px;
     height: 32px;
-    transform: translateX(-100%) translateY(-100%);
+    transform: translateX(-50%) translateY(-50%);
     box-shadow: 0 0 6px 3px #0005;
 }
 

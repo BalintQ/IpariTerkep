@@ -1,15 +1,20 @@
 const byID = (id) => document.getElementById(id);
-const container = byID("image");
+const container = byID("container");
+const imageDiv = byID("image");
 const footer = byID("footer");
 const main = byID("main")
 
 let folyosoData = null;
+let backList = JSON.parse(localStorage.getItem("backList")) ?? [];
+let currentId = null;
 
-function loadImage(image, id)
+function loadImage(id)
 {
+    currentId = id;
+    const image = folyosoData[id];
     if (image == undefined) localStorage.setItem("lastPlace", Object.keys(folyosoData)[0])
     else localStorage.setItem("lastPlace", id);
-    container.style.backgroundImage = `url("${image.image}")`;
+    imageDiv.style.backgroundImage = `url("${image.image}")`;
     container.innerHTML = "";
     image.points.forEach(p => container.innerHTML += `
         <button
@@ -21,8 +26,11 @@ function loadImage(image, id)
     );
     container.querySelectorAll("button").forEach(b =>
         b.addEventListener('click', () => {
-            console.log(folyosoData[`${b.dataset.href}`])
-            loadImage(folyosoData[b.dataset.href], b.dataset.href);
+            if (folyosoData[b.dataset.href] == undefined) alert("Nincs ilyen target");
+            loadImage(b.dataset.href);
+            backList.push(currentId);
+            localStorage.setItem("backList", JSON.stringify(backList));
+            currentId = b.dataset.href;
         })
     )
 }
@@ -30,14 +38,23 @@ function loadImage(image, id)
 function loadData(data)
 {
     folyosoData = data;
-    const key = localStorage.getItem("lastPlace") ?? Object.keys(data)[0]
-    loadImage(data[key]);
+    const key = localStorage.getItem("lastPlace") ?? Object.keys(data)[0];
+    loadImage(key);
 }
 
 fetch("/szeles_konyvtar/temp_database.json")
     .then(r => { if (!r.ok) throw new Error(r.status); return r; })
     .then(res => res.json())
     .then(data => loadData(data))
-    .catch(err => alert(err));
+    .catch(err => console.log(err));
 
 main.style.marginBottom = getComputedStyle(footer).height;
+
+document.body.addEventListener("keypress", (e) =>
+{
+    if (e.key != "b") return;
+    id = backList.pop();
+    loadImage(id);
+    currentId = id;
+    localStorage.setItem("backList", JSON.stringify(backList));
+});
