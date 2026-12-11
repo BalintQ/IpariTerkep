@@ -27,7 +27,7 @@
     },
     "konyvtarTitkarsag_b": {
         "title": "Könyvtár titkárság",
-        "image": "https://placehold.co/600x400/orange/white",
+        "image": "/pictures/small/corridor/Szeles_Konyvtar/img_0021.jpg",
         "points": [
             { "name": "Visszafordulás", "x": 50, "y": 100, "target": "konyvtarTitkarsag_a" },
             { "name": "Tovább", "x": 50, "y": 50, "target": "konyvtarTitkarsagElott_b" }
@@ -102,7 +102,7 @@
     },
     "lengofolyosoMateklepcso": {
         "title": "Mateklépcső teteje",
-        "image": "https://placehold.co/600x400/orange/white",
+        "image": "/pictures/small/corridor/Szeles_Konyvtar/img_0022.jpg",
         "points": [
             { "name": "Mateklépcső", "x": 50, "y": 50, "target": "meteklepcsoTeteje" },
             { "name": "Visszafordulás", "x": 50, "y": 100, "target": "mateklepcsoLengofolyoso" },
@@ -115,7 +115,70 @@
         "title": "Mateklépcső",
         "image": "/pictures/small/corridor/Szeles_Konyvtar/img_9911.jpg",
         "points": [
-            { "name": "Visszafordulás", "x": 50, "y": 100, "target": "mateklepcsoLengofolyoso" }
+            { "name": "Vissza", "x": 50, "y": 100, "target": "lengofolyosoMateklepcso" }
+        ],
+        "info": "TODO"
+    },
+    "F201": {
+        "title": "F201",
+        "image": "/pictures/small/corridor/Szeles_Konyvtar/img_9913.jpg",
+        "points": [
+            { "name": "Vissza", "x": 50, "y": 100, "target": "lengofolyosoMateklepcso" }
+        ],
+        "info": "TODO"
+    },
+    "konyvtarMogott": {
+        "title": "Könyvtár mögött",
+        "image": "/pictures/small/corridor/Szeles_Konyvtar/img_9912.jpg",
+        "points": [
+            { "name": "Vissza", "x": 50, "y": 100, "target": "lengofolyosoMateklepcso" },
+            { "name": "Jobbra", "x": 50, "y": 50, "target": "konyvtarMogott_1a" }
+        ],
+        "info": "TODO"
+    },
+    "mateklepcsoLengofolyoso": {
+        "title": "Lengőfolyosó ajtó",
+        "image": "/pictures/small/corridor/Szeles_Konyvtar/img_9914.jpg",
+        "points": [
+            { "name": "Visszafordulás", "x": 50, "y": 100, "target": "lengofolyosoMateklepcso" },
+            { "name": "F201", "x": 0, "y": 50, "target": "F201" },
+            { "name": "Jobbra", "x": 100, "y": 50, "target": "konyvtarMogott" },
+            { "name": "Ki", "x": 50, "y": 50, "target": "lengofolyoso_2b" }
+        ],
+        "info": "TODO"
+    },
+    "konyvtarMogott_1a": {
+        "title": "Könyvtár mögött",
+        "image": "/pictures/small/corridor/Szeles_Konyvtar/img_0023.jpg",
+        "points": [
+            { "name": "Visszafordulás", "x": 50, "y": 100, "target": "konyvtarMogott_1b" },
+            { "name": "Tovább", "x": 50, "y": 50, "target": "konyvtarMogott_2a" }
+        ],
+        "info": "TODO"
+    },
+    "konyvtarMogott_1b": {
+        "title": "Könyvtár mögött",
+        "image": "/pictures/small/corridor/Szeles_Konyvtar/img_0026.jpg",
+        "points": [
+            { "name": "Visszafordulás", "x": 50, "y": 100, "target": "konyvtarMogott_1a" },
+            { "name": "Balra", "x": 40, "y": 50, "target": "lengofolyosoMateklepcso" }
+        ],
+        "info": "TODO"
+    },
+    "konyvtarMogott_2a": {
+        "title": "Könyvtár mögött",
+        "image": "/pictures/small/corridor/Szeles_Konyvtar/img_0025.jpg",
+        "points": [
+            { "name": "Visszafordulás", "x": 50, "y": 100, "target": "konyvtarMogott_2b" }
+        ],
+        "info": "TODO"
+    },
+    "konyvtarMogott_2b": {
+        "title": "Könyvtár mögött",
+        "image": "/pictures/small/corridor/Szeles_Konyvtar/img_0024.jpg",
+        "points": [
+            { "name": "Visszafordulás", "x": 50, "y": 100, "target": "konyvtarMogott_2a" },
+            { "name": "Tovább", "x": 50, "y": 50, "target": "konyvtarMogott_1b" }
         ],
         "info": "TODO"
     }
