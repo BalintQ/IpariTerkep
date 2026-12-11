@@ -55,7 +55,7 @@
         let Labor;
         const getLabor = async () => {
             try {
-                let response = await fetch("./labor.json");
+                let response = await fetch("./labor_proba.json");
                 if (response.ok) {
                     Labor = await response.json();
                     console.log(Labor);
