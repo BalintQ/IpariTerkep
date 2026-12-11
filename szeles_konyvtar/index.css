@@ -33,18 +33,38 @@ main {
 }
 
 button {
+    user-select: none;
     position: absolute;
-    border: 1px solid white;
-    background-color: grey;
+    /* border: 1px solid white; */
+    /* background-color: grey; */
+    border: none;
+    background: transparent;
     border-radius: 50%;
     width: 32px;
     height: 32px;
     transform: translateX(-50%) translateY(-50%);
-    box-shadow: 0 0 6px 3px #0005;
+    text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
+    font-size: 22px;
+    font-family: 'Material Symbols Rounded';
+    font-weight: normal;
+    font-style: normal;
+    font-size: 28px;
+    line-height: 1;
+    letter-spacing: normal;
+    text-transform: none;
+    display: inline-block;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    -webkit-font-feature-settings: "liga";
+    font-feature-settings: "liga";
+    -webkit-font-smoothing: antialiased;
+    font-variation-settings: 'FILL' 1;
+    color: yellow;
 }
 
 button:hover:not(:active) {
-    background-color: yellow;
+    color: red;
 }
 
 button span {
@@ -56,6 +76,7 @@ button span {
     border-radius: 4px;
     color: white;
     display: none;
+    font-family: "Barlow Condensed";
 }
 
 button:hover span {
