@@ -91,6 +91,108 @@
     border-style: solid;
     border-color: rgba(11, 57, 68, 0.94) transparent transparent transparent;
   }
+
+  #infogomb {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 10;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    background-color: rgba(11, 57, 68, 0.94);
+    color: #ffffff;
+    font-family: 'Barlow', sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  #infogomb:hover {
+    transform: scale(1.1);
+    background-color: #14b8a6;
+  }
+
+  /* Felugró ablak háttere */
+  .modal-hatter {
+    display: none; /* Alapból rejtve van */
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background-color: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(3px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  /* Ha megkapja az 'aktiv' osztályt, megjelenik */
+  .modal-hatter.aktiv {
+    display: flex;
+  }
+
+  /* Maga a felugró doboz */
+  .modal-doboz {
+    position: relative;
+    background-color: #ffffff;
+    color: #0b3944;
+    max-width: 480px;
+    width: 100%;
+    padding: 28px 24px 24px;
+    border-radius: 16px;
+    border-top: 6px solid #14b8a6;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    font-family: 'Barlow', sans-serif;
+    animation: felugras 0.2s ease-out;
+  }
+
+  @keyframes felugras {
+    from {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Bezáró X gomb */
+  .modal-bezar {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    line-height: 1;
+    color: #0b3944;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  .modal-bezar:hover {
+    color: #14b8a6;
+    transform: scale(1.15);
+  }
+
+  .modal-doboz h2 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 22px;
+  }
+
+  .modal-doboz p {
+    margin: 0;
+    line-height: 1.5;
+    font-size: 16px;
+  }
 </style>
 
 </head>
@@ -111,7 +213,14 @@
     <div id="terkep">
       <img id="photo" alt="Interaktív iskolai kép">
       <div id="points"></div>
-      <div id="infoBtn">i</div>
+      <button id="infogomb" type="button" title="Információ">i</button>
+      <div id="infoModal" class="modal-hatter">
+        <div class="modal-doboz">
+      <button id="bezarGomb" class="modal-bezar" type="button" title="Bezárás">&times;</button>
+      <h2>Információ</h2>
+      <p>Kattints a térképen található lombik ikonokra a laboratóriumok közötti lépkedéshez és felfedezéshez!</p>
+    </div>
+  </div>
     </div>
   </main>
 
@@ -134,6 +243,7 @@
             }
         }
 
+
         const Altalanos = (helyzet) => {
             let terkep = document.getElementById("terkep");
             let photo = document.getElementById("photo");
@@ -153,14 +263,29 @@
 
             pointElement.appendChild(pointText);
             points.appendChild(pointElement);
-
-            pointElement.addEventListener("click", () => {
-            Altalanos(point.target);
-        });
       }
     }
 
     getLabor();
+
+            /*pointElement.addEventListener("click", () => {
+            Altalanos(point.target);
+
+            // A felugró ablak vezérlése (a függvényen kívül, egyszer lefutva)
+            const infoGomb = document.getElementById("infogomb");
+            const infoModal = document.getElementById("infoModal");
+            const bezarGomb = document.getElementById("bezarGomb");
+
+            // Megnyitás az 'i' gombbal
+            infoGomb.addEventListener("click", () => {
+            infoModal.classList.add("aktiv");
+            });
+
+            // Bezárás az 'x' gombbal
+            bezarGomb.addEventListener("click", () => {
+            infoModal.classList.remove("aktiv");
+            })});*/
+    
   </script>
 </body>
 </html>
