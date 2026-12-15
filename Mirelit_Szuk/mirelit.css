@@ -441,3 +441,123 @@ main {
     }
 
 }
+
+/* ==============================
+   MEGFORDÍTÁS GOMB
+============================== */
+
+.flip-btn {
+    position: absolute;
+
+    top: 30px;
+    left: 30px;
+
+    padding: 12px 18px;
+
+    background: #ef4444;
+    color: white;
+
+    border: 2px solid white;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    z-index: 10;
+
+    transition: 0.2s ease;
+}
+
+.flip-btn:hover {
+    background: #dc2626;
+    transform: scale(1.05);
+}
+
+
+/* ==============================
+   INFORMÁCIÓS ABLAK
+============================== */
+
+.info-modal {
+    display: none;
+
+    position: absolute;
+
+    top: 90px;
+    right: 25px;
+
+    width: 420px;
+    max-width: calc(100% - 50px);
+
+    padding: 24px;
+
+    background: #172033;
+
+    color: white;
+
+    border: 1px solid #334155;
+
+    border-radius: 15px;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+
+    z-index: 20;
+}
+
+.info-modal.show {
+    display: block;
+}
+
+.info-modal h2 {
+    margin-top: 0;
+    color: #ef4444;
+}
+
+.info-modal p {
+    line-height: 1.7;
+}
+
+#closeInfo {
+    padding: 9px 16px;
+
+    background: #ef4444;
+    color: white;
+
+    border: none;
+    border-radius: 7px;
+
+    cursor: pointer;
+}
+
+#closeInfo:hover {
+    background: #dc2626;
+}
+
+
+/* ==============================
+   MOBILNÉZET
+============================== */
+
+@media (max-width: 768px) {
+
+    .flip-btn {
+        top: 15px;
+        left: 15px;
+
+        padding: 9px 12px;
+
+        font-size: 11px;
+    }
+
+    .info-modal {
+        top: 65px;
+        right: 10px;
+
+        width: calc(100% - 20px);
+
+        padding: 16px;
+    }
+
+}
