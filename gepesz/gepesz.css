@@ -1,0 +1,31 @@
+.irany-gomb {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background-color: rgba(0, 0, 0, 0.78);
+  color: white;
+  border: 2px solid white;
+  border-radius: 30px;
+  padding: 6px 14px;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+  z-index: 10;
+  white-space: nowrap;
+}
+
+.irany-gomb:hover {
+  background-color: #0d6efd;
+  transform: translate(-50%, -50%) scale(1.08);
+}
+
+.irany-gomb.fordulas {
+  background-color: rgba(33, 37, 41, 0.88);
+  border-color: #ffc107;
+  color: #ffc107;
+}
+
+.irany-gomb.fordulas:hover {
+  background-color: #ffc107;
+  color: #000;
+}
