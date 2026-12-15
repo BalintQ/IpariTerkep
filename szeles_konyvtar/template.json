@@ -1,0 +1,11 @@
+{
+    "debug": {
+        "title": "placeholder",
+        "image": "/pictures/small/corridor/Szeles_Konyvtar/img_9830.jpg",
+        "points": [
+            { "name": "Visszafordulás", "x": 50, "y": 100, "target": "konyvtarAjto_b" },
+            { "name": "Tovább", "x": 50, "y": 50, "target": "konyvtarAjto_a" }
+        ],
+        "info": "TODO"
+    }
+}

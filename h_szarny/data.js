@@ -1,4 +1,4 @@
-const mappa = '../pictures/small/corridor/H_szarny/';
+const mappa = 'https://raw.githubusercontent.com/BalintQ/IpariTerkep/H_szarny/pictures/small/corridor/H_szarny/';
 const helyszinek = {
     start: {
         title: 'Lépcsőház – alsó szint', image: mappa + '_MG_9725.jpg', szint: 0,
