@@ -3,7 +3,7 @@ const helyszinek = {
     start: {
         title: 'Lépcsőház – alsó szint', image: mappa + '_MG_9725.jpg', szint: 0,
         info: 'A lépcső felfelé a H szárny folyosójához vezet. A másik irányban az átjáró található.',
-        points: [{name:'Fel a folyosóra',x:57,y:54,target:'folyoso0'}, {name:'Hátrafordulás',x:48,y:87,target:'eloszoba'}, {name:'Udvari ajtó',x:16,y:58,target:'udvarajto'}]
+        points: [{name:'Fel a folyosóra',x:57,y:54,target:'folyoso0'}, {name:'Megfordulás',x:48,y:87,target:'eloszoba'}, {name:'Udvari ajtó',x:16,y:58,target:'udvarajto'}]
     },
     eloszoba: {
         title:'Lépcsőház – átjáró', image:mappa+'_MG_9722.jpg', szint:0,
@@ -23,12 +23,12 @@ const helyszinek = {
     lepcso1: {
         title:'Folyosó – lépcső felé', image:mappa+'_MG_9719.jpg', szint:0,
         info:'A felvételen a felfelé vezető lépcső és a lefelé vezető lépcsőág látható.',
-        points:[{name:'I. emelet',x:56,y:54,target:'h101'},{name:'Alsó lépcsőház',x:44,y:60,target:'start'},{name:'Megfordulás',x:50,y:89,target:'folyoso0'}]
+        points:[{name:'Félemelet',x:56,y:54,target:'h101'},{name:'Alsó lépcsőház',x:44,y:60,target:'start'},{name:'Megfordulás',x:50,y:89,target:'folyoso0'}]
     },
     h101: {
         title:'H101', image:mappa+'_MG_9717.jpg', szint:1,
         info:'A H101 számmal jelölt fehér ajtó az első emeleti lépcső közelében.',
-        points:[{name:'H102',x:11,y:53,target:'h102'},{name:'Lépcső fel',x:49,y:85,target:'lepcso2'},{name:'Lépcső le',x:27,y:85,target:'lepcso1'}]
+        points:[{name:'H102',x:11,y:53,target:'h102'},{name:'Megfordulás',x:49,y:85,target:'lepcso2'}]
     },
     h102: {
         title:'H102 – szakmai előadó', image:mappa+'_MG_9716.jpg', szint:1,
@@ -38,7 +38,7 @@ const helyszinek = {
     lepcso2: {
         title:'Lépcső a II. emeletre', image:mappa+'_MG_9715.jpg', szint:1,
         info:'Felfelé vezető lépcső sárga korláttal.',
-        points:[{name:'II. emelet',x:59,y:43,target:'emelet2'},{name:'Vissza',x:38,y:88,target:'h101'}]
+        points:[{name:'II. emelet',x:59,y:43,target:'emelet2'},{name:'Megfordulás',x:50,y:88,target:'h101'},{name:'I. emelet',x:35,y:70,target:'lepcso1'}]
     },
     emelet2: {
         title:'II. emeleti folyosó', image:mappa+'_MG_9714.jpg', szint:2,
@@ -53,7 +53,7 @@ const helyszinek = {
     lepcsoLe2: {
         title:'II. emelet – lefelé', image:mappa+'_MG_9713.jpg', szint:2,
         info:'A lépcső felső pihenője.',
-        points:[{name:'I. emelet',x:43,y:64,target:'lepcso2'},{name:'Megfordulás',x:50,y:88,target:'emelet2'}]
+        points:[{name:'Félemelet',x:43,y:64,target:'lepcso2'},{name:'Megfordulás',x:50,y:88,target:'emelet2'}]
     },
     atjaro: {
         title:'Üveges folyosóajtó', image:mappa+'_MG_9724.jpg', szint:0,
