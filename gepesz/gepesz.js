@@ -8,9 +8,24 @@ const leirasElem = document.getElementById("hely-leiras");
 const teremListaElem = document.getElementById("terem-lista");
 const fajlElem = document.getElementById("fajl-nev");
 
+function formazKepSzam(szam) {
+  return String(szam).padStart(4, "0");
+}
+
 function ugrasKepre(kepSzam) {
-  const fajl = `_MG_${kepSzam}.JPG`;
+  const szamStr = formazKepSzam(kepSzam);
+  const fajl = `_MG_${szamStr}.JPG`;
   kepElem.src = `${mappa}/${fajl}`;
+
+  // Ha kisbetűs a .jpg kiterjesztés a mappában, automatikusan betölti azt
+  kepElem.onerror = function () {
+    if (this.src.endsWith(".JPG")) {
+      const kisbetusFajl = `_MG_${szamStr}.jpg`;
+      this.src = `${mappa}/${kisbetusFajl}`;
+      fajlElem.textContent = kisbetusFajl;
+    }
+  };
+
   fajlElem.textContent = fajl;
   gombokHelye.innerHTML = "";
   teremListaElem.innerHTML = "";
@@ -24,7 +39,7 @@ function ugrasKepre(kepSzam) {
     if (adat.termek) {
       adat.termek.forEach(terem => {
         const li = document.createElement("li");
-        li.className = "list-group-item px-0 py-1";
+        li.className = "list-group-item px-0 py-1 small";
         li.textContent = "• " + terem;
         teremListaElem.appendChild(li);
       });
@@ -44,7 +59,7 @@ function ugrasKepre(kepSzam) {
       gombokHelye.appendChild(gomb);
     });
   } else {
-    cimElem.textContent = `Kép: ${kepSzam}`;
+    cimElem.textContent = `Kép: ${szamStr}`;
     leirasElem.textContent = "Ehhez a képhez még nincsenek irányok megadva.";
   }
 }
