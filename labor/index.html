@@ -1,61 +1,238 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hu">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IpariMAP</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@500;600&display=swap">
-    <link rel="stylesheet" href="ipari-kozos.css">
-    <style>
-        body {
-            background-image: url(./sajatimg/hatter.jpg);
-            background-repeat: repeat;
-        
-        }
-        #terkep {
-            position: relative;
-            max-width: 1100px;
-            margin: 24px auto;
-            border-radius: 16px;
-            overflow: hidden;
-        }
-        #photo {
-            display: block;
-            width: 100%;
-            height: auto;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IpariMAP</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="stylesheet" href="https://googleapis.com">
+  <link rel="stylesheet" href="ipari-kozos.css">
+  <style>
+  body {
+    background-image: url(./sajatimg/hatter.jpg);
+    background-repeat: repeat;
+  }
+
+  #terkep {
+    position: relative;
+    max-width: 1100px;
+    margin: 24px auto;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+  }
+
+  #photo {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+
+  #points {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* Maga az egész gomb egy lombik */
+  #points button {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    pointer-events: auto;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background-color: transparent;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 3h6v2h-1v3.17a7 7 0 1 1-4 0V5H9V3z' fill='%23ffffff' stroke='%230b3944' stroke-width='1.8' stroke-linejoin='round'/%3E%3Cpath d='M6.2 15a5.8 5.8 0 0 0 11.6 0c-2-1-3.8 1-5.8 0s-3.8-1-5.8 0z' fill='%2314b8a6'/%3E%3Cpath d='M8.5 2.5h7' stroke='%230b3944' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.65));
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
+  }
+
+  #points button:hover {
+    transform: translate(-50%, -50%) scale(1.2);
+    filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.85));
+  }
+
+
+  #points button span {
+    position: absolute;
+    bottom: 58px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    background-color: rgba(11, 57, 68, 0.94);
+    color: #ffffff;
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    pointer-events: none;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+  }
+
+ 
+  #points button span::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 6px;
+    border-style: solid;
+    border-color: rgba(11, 57, 68, 0.94) transparent transparent transparent;
+  }
+
+  #infogomb {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    z-index: 10;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 2px solid #ffffff;
+    background-color: rgba(11, 57, 68, 0.94);
+    color: #ffffff;
+    font-family: 'Barlow', sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  #infogomb:hover {
+    transform: scale(1.1);
+    background-color: #14b8a6;
+  }
+
+  /* Felugró ablak háttere */
+  .modal-hatter {
+    display: none; /* Alapból rejtve van */
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background-color: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(3px);
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  /* Ha megkapja az 'aktiv' osztályt, megjelenik */
+  .modal-hatter.aktiv {
+    display: flex;
+  }
+
+  /* Maga a felugró doboz */
+  .modal-doboz {
+    position: relative;
+    background-color: #ffffff;
+    color: #0b3944;
+    max-width: 480px;
+    width: 100%;
+    padding: 28px 24px 24px;
+    border-radius: 16px;
+    border-top: 6px solid #14b8a6;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    font-family: 'Barlow', sans-serif;
+    animation: felugras 0.2s ease-out;
+  }
+
+  @keyframes felugras {
+    from {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Bezáró X gomb */
+  .modal-bezar {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    line-height: 1;
+    color: #0b3944;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+  }
+
+  .modal-bezar:hover {
+    color: #14b8a6;
+    transform: scale(1.15);
+  }
+
+  .modal-doboz h2 {
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 22px;
+  }
+
+  .modal-doboz p {
+    margin: 0;
+    line-height: 1.5;
+    font-size: 16px;
+  }
+</style>
+
 </head>
 <body>
-    <header>
-        <div class="logo">
-            <img src="../fooldoal/ipari_logo.svg" alt="Ipari logó">
-        </div>
-        <h1>Ipari MAP</h1>
-        <a class="back" href="../fooldoal/sablon.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
-                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M10 3L5 8l5 5" />
-            </svg>Vissza a főoldalra</a>
-    </header>
-    <main>
+  <header>
+    <div class="logo">
+      <img src="../fooldoal/ipari_logo.svg" alt="Ipari logó">
+    </div>
+    <h1>Ipari MAP</h1>
+    <a class="back" href="../fooldoal/sablon.html">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M10 3L5 8l5 5" />
+      </svg>Vissza a főoldalra
+    </a>
+  </header>
 
-        <div id="terkep">
-            <img id="photo" alt="Interaktív iskolai kép">
-            <div id="points"></div>
-            <div id="infoBtn">i</div>
-        </div>
+  <main>
+    <div id="terkep">
+      <img id="photo" alt="Interaktív iskolai kép">
+      <div id="points"></div>
+      <button id="infogomb" type="button" title="Információ">i</button>
+      <div id="infoModal" class="modal-hatter">
+        <div class="modal-doboz">
+      <button id="bezarGomb" class="modal-bezar" type="button" title="Bezárás">&times;</button>
+      <h2>Információ</h2>
+      <p>Kattints a térképen található lombik ikonokra a laboratóriumok közötti lépkedéshez és felfedezéshez!</p>
+    </div>
+  </div>
+    </div>
+  </main>
 
-    </main>
-    <footer>
-        <p>&copy; 2026 • Veszprémi Szakképzési Centrum Ipari Technikum</p>
-    </footer>
+  <footer>
+    <p>&copy; 2026 • Veszprémi Szakképzési Centrum Ipari Technikum</p>
+  </footer>
 
     <script>
         let Labor;
         const getLabor = async () => {
             try {
-                let response = await fetch("./labor_proba.json");
+                let response = await fetch("./labor_koordinata.json");
                 if (response.ok) {
                     Labor = await response.json();
                     console.log(Labor);
@@ -66,35 +243,49 @@
             }
         }
 
+
         const Altalanos = (helyzet) => {
             let terkep = document.getElementById("terkep");
             let photo = document.getElementById("photo");
-            photo.src = Labor[helyzet].image;
-
             let helyszin = Labor[helyzet];
+            photo.src = Labor[helyzet].images.large;
+
             let points = document.getElementById("points");
             points.innerHTML = "";
+
             for (let point of helyszin.points) {
-                let pointElement = document.createElement("button");
-                pointElement.style.left = point.x + "%";
-                pointElement.style.top = point.y + "%";
+            let pointElement = document.createElement("button");
+            pointElement.style.left = point.x + "%";
+            pointElement.style.top = point.y + "%";
 
-                let pointText = document.createElement("div");
-                pointText.style.left = point.x + "%";
-                pointText.style.top = point.y + "%";
-                pointText.textContent = point.name;
+            let pointText = document.createElement("span");
+            pointText.textContent = point.name;
 
-                points.append(pointText, pointElement);
+            pointElement.appendChild(pointText);
+            points.appendChild(pointElement);
+      }
+    }
 
-                pointElement.addEventListener("click", () => {
-                    Altalanos(point.target);
-                });
-            }
-            console.log(helyszin);
-        }
+    getLabor();
 
-        getLabor();
-    </script>
+            /*pointElement.addEventListener("click", () => {
+            Altalanos(point.target);
 
+            // A felugró ablak vezérlése (a függvényen kívül, egyszer lefutva)
+            const infoGomb = document.getElementById("infogomb");
+            const infoModal = document.getElementById("infoModal");
+            const bezarGomb = document.getElementById("bezarGomb");
+
+            // Megnyitás az 'i' gombbal
+            infoGomb.addEventListener("click", () => {
+            infoModal.classList.add("aktiv");
+            });
+
+            // Bezárás az 'x' gombbal
+            bezarGomb.addEventListener("click", () => {
+            infoModal.classList.remove("aktiv");
+            })});*/
+    
+  </script>
 </body>
 </html>

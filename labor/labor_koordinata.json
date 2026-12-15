@@ -147,7 +147,8 @@
     },
     "points": [
       { "name": "Tovább a lépcsőházhoz", "x": 76, "y": 58, "target": "labor_6A" },
-      { "name": "Vissza a 2. emeleti labor folyosóra", "x": 50, "y": 90, "target": "labor_5B" }
+      { "name": "Vissza a 2. emeleti labor folyosóra", "x": 50, "y": 90, "target": "labor_5B" },
+      { "name": "Tovább az F felé", "x": 8, "y": 55, "target": "labor_14A" }
     ],
     "info": "Nyíló tantermek: Nincs (öltözőszekrények); Továbbhaladási irány: lépcsőház"
   },
@@ -166,7 +167,7 @@
     "info": "Nyíló tantermek: Nincs; Továbbhaladási irány: lépcsőn lefele a földszintre"
   },
 
-  "labor_6B": {
+"labor_6B": {
     "title": "Labor_lepcsohaz_kozep",
     "images": {
       "large": "../pictures/large/corridor/Labor/_MG_9801.JPG",
@@ -174,13 +175,13 @@
       "small": "../pictures/small/corridor/Labor/_MG_9801.JPG"
     },
     "points": [
-      { "name": "Tovább lefele a földszintre", "x": 58, "y": 78, "target": "labor_7A" },
+      { "name": "Tovább lefele a földszintre", "x": 40, "y": 90, "target": "labor_6C" },
       { "name": "Felfele a 2. emeletre", "x": 31, "y": 48, "target": "labor_6A" }
     ],
     "info": "Nyíló tantermek: Nincs; Továbbhaladási irány: lépcsőn lefele vagy felfele"
   },
-
-  "labor_7A": {
+  
+"labor_7A": {
     "title": "Labor_foldszint_bejarat",
     "images": {
       "large": "../pictures/large/corridor/Labor/_MG_9802.JPG",
@@ -188,7 +189,7 @@
       "small": "../pictures/small/corridor/Labor/_MG_9802.JPG"
     },
     "points": [
-      { "name": "Megfordulás a kijáratok felé", "x": 50, "y": 90, "target": "labor_7B" }
+      { "name": "Megfordulás a kijáratok felé", "x": 50, "y": 90, "target": "labor_7A_vissza" }
     ],
     "info": "Nyíló tantermek: Nincs; Továbbhaladási irány: Főbejárat / Kijárat"
   },
@@ -290,7 +291,7 @@
     "info": "Nyíló tantermek: L 005; Továbbhaladási irány: vissza"
   },
 
-  "labor_11A": {
+"labor_11A": {
     "title": "Labor_foldszint",
     "images": {
       "large": "../pictures/large/corridor/Labor/_MG_9810.JPG",
@@ -298,7 +299,7 @@
       "small": "../pictures/small/corridor/Labor/_MG_9810.JPG"
     },
     "points": [
-      { "name": "Tovább az ajtón át", "x": 43, "y": 60, "target": "labor_12A" },
+      { "name": "Tovább az ajtón át", "x": 43, "y": 60, "target": "labor_11A_ajto" },
       { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_11B" }
     ],
     "info": "Nyíló tantermek: Nincs (szertárszekrények); Továbbhaladási irány: földszinti labor szárny vége"
@@ -318,7 +319,7 @@
     "info": "Nyíló tantermek: Nincs (szertárszekrények); Továbbhaladási irány: vissza a kijárat felé"
   },
 
-  "labor_12A": {
+"labor_12A": {
     "title": "Labor_emelet_szarny",
     "images": {
       "large": "../pictures/large/corridor/Labor/_MG_9812.JPG",
@@ -326,7 +327,7 @@
       "small": "../pictures/small/corridor/Labor/_MG_9812.JPG"
     },
     "points": [
-      { "name": "Tovább a 211-es ajtón át", "x": 51, "y": 64, "target": "labor_13A" },
+      { "name": "Tovább a 211-es ajtón át", "x": 51, "y": 64, "target": "labor_5B" },
       { "name": "Vissza", "x": 50, "y": 90, "target": "labor_11B" }
     ],
     "info": "Nyíló tantermek: Nincs; Továbbhaladási irány: emeleti tablós folyosó"
@@ -430,7 +431,7 @@
     "info": "Nyíló tantermek: L 115; Továbbhaladási irány: vissza"
   },
 
-  "labor_16A": {
+"labor_16A": {
     "title": "Labor_racsos_atjaro",
     "images": {
       "large": "../pictures/large/corridor/Labor/_MG_9820.JPG",
@@ -452,7 +453,7 @@
       "small": "../pictures/small/corridor/Labor/_MG_9821.JPG"
     },
     "points": [
-      { "name": "Tovább a mosdók és a főszárny felé", "x": 50, "y": 90, "target": "labor_17A" },
+      { "name": "Tovább a mosdók és a főszárny felé", "x": 50, "y": 90, "target": "" },
       { "name": "Vissza a rácsos átjáróhoz", "x": 24, "y": 58, "target": "labor_16A" }
     ],
     "info": "Nyíló tantermek: Nincs; Továbbhaladási irány: folyosó vége / átjáró"
@@ -472,7 +473,7 @@
     "info": "Nyíló tantermek: L 101; Továbbhaladási irány: 1. emeleti folyosó"
   },
 
-  "labor_17B": {
+"labor_17B": {
     "title": "Labor_1emelet_mosdok",
     "images": {
       "large": "../pictures/large/corridor/Labor/_MG_9823.JPG",
@@ -480,6 +481,7 @@
       "small": "../pictures/small/corridor/Labor/_MG_9823.JPG"
     },
     "points": [
+      { "name": "Tovább egyenesen a kijáratok felé", "x": 50, "y": 65, "target": "labor_7A_tovabb" },
       { "name": "Megfordulás a folyosó felé", "x": 50, "y": 90, "target": "labor_17A" }
     ],
     "info": "Nyíló tantermek: L 101, Férfi mosdó; Továbbhaladási irány: Zsákutca (Vissza)"
@@ -566,5 +568,64 @@
       { "name": "Megfordulás a lépcsőház felé", "x": 50, "y": 90, "target": "labor_20A" }
     ],
     "info": "Nyíló tantermek: Nincs; Továbbhaladási irány: vissza az 1. emeleti folyosóra"
+  },
+
+"labor_6C": {
+    "title": "Labor_lepcsohaz_foldszint",
+    "images": {
+      "large": "../pictures/large/corridor/Labor/_MG_0035.JPG",
+      "medium": "../pictures/medium/corridor/Labor/_MG_0035.JPG",
+      "small": "../pictures/small/corridor/Labor/_MG_0035.JPG"
+    },
+    "points": [
+      { "name": "Tovább a földszinti bejárathoz", "x": 75, "y": 65, "target": "labor_7A" },
+      { "name": "Tovább balra a folyosó felé", "x": 22, "y": 58, "target": "labor_7A_tovabb" },
+      { "name": "Vissza a lépcsőházba", "x": 50, "y": 90, "target": "labor_6B" }
+    ],
+    "info": "Nyíló tantermek: Nincs; Továbbhaladási irány: földszint"
+  },
+
+"labor_7A_vissza": {
+    "title": "Labor_foldszint_bejarat_vissza",
+    "images": {
+      "large": "../pictures/large/corridor/Labor/_MG_0032.JPG",
+      "medium": "../pictures/medium/corridor/Labor/_MG_0032.JPG",
+      "small": "../pictures/small/corridor/Labor/_MG_0032.JPG"
+    },
+    "points": [
+      { "name": "Tovább egyenesen", "x": 50, "y": 65, "target": "labor_7A_tovabb" },
+      { "name": "Fel a lépcsőre", "x": 25, "y": 60, "target": "labor_6B" },
+      { "name": "Megfordulás", "x": 50, "y": 90, "target": "labor_7A" }
+    ],
+    "info": "Nyíló tantermek: Nincs; Továbbhaladási irány: kijáratok vagy lépcsőház felé"
+  },
+
+"labor_7A_tovabb": {
+    "title": "Labor_foldszint_folyoso_kozep",
+    "images": {
+      "large": "../pictures/large/corridor/Labor/_MG_0031.JPG",
+      "medium": "../pictures/medium/corridor/Labor/_MG_0031.JPG",
+      "small": "../pictures/small/corridor/Labor/_MG_0031.JPG"
+    },
+    "points": [
+      { "name": "Tovább egyenesen", "x": 50, "y": 65, "target": "labor_11B" },
+      { "name": "Tovább jobbra", "x": 75, "y": 58, "target": "labor_17A" },
+      { "name": "Vissza", "x": 50, "y": 90, "target": "labor_7A_vissza" }
+    ],
+    "info": "Nyíló tantermek: Nincs; Továbbhaladási irány: földszinti folyosó vagy lépcsőház"
+  },
+
+"labor_11A_ajto": {
+    "title": "Labor_foldszint_ajto",
+    "images": {
+      "large": "../pictures/large/corridor/Labor/_MG_0030.JPG",
+      "medium": "../pictures/medium/corridor/Labor/_MG_0030.JPG",
+      "small": "../pictures/small/corridor/Labor/_MG_0030.JPG"
+    },
+    "points": [
+      { "name": "Tovább a folyosóra", "x": 50, "y": 65, "target": "labor_7A_tovabb" },
+      { "name": "Vissza", "x": 50, "y": 90, "target": "labor_11B" }
+    ],
+    "info": "Nyíló tantermek: Nincs; Továbbhaladási irány: folyosó"
   }
 }
