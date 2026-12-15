@@ -23,13 +23,13 @@ const getIszarny = async () => {
     }
 }
 
-
-let photo = document.getElementById('photo');
-let points = document.getElementById('points');
-let infoButton = document.getElementById("infoBtn")
-let infoText = document.getElementById("info-text")
+let photo = document.getElementById("photo");
+let points = document.getElementById("points");
+let infoButton = document.getElementById("infoBtn");
+let infoText = document.getElementById("info-text");
 
 let helyzet = "start";
+
 
 const KepBetoltes = () => {
     let helyszin = Iszarny[helyzet];
@@ -51,13 +51,13 @@ const General = (id) => {
         let helyszin = Iszarny[id];
         KepBetoltes();
         photo.alt = helyszin.title;
-        points.innerHTML = '';
-        infoText.style.display = 'none';
+        points.innerHTML = "";
+        infoText.style.display = "none";
         infoText.textContent = helyszin.info;
         let hasznaltIkonok = [];
 
         for (const elem of helyszin.points) {
-            let point = document.createElement('img');
+            let point = document.createElement("img");
             if (hasznaltIkonok.length == icons.length) {
                 hasznaltIkonok = [];
             }
@@ -69,36 +69,35 @@ const General = (id) => {
             hasznaltIkonok.push(icons[random]);
             point.src =icons[random];
             point.className = "point";
-            point.style.left = elem.x + '%';
-            point.style.top = elem.y + '%';
+            point.style.left = elem.x + "%";
+            point.style.top = elem.y + "%";
             point.title = elem.name;
 
-            point.addEventListener('click', () => {
+            point.addEventListener("click", () => {
                 General(elem.target);
             });
 
-            let label = document.createElement('div');
-            label.className = 'label';
-            label.style.left = elem.x + '%';
-            label.style.top = elem.y + '%';
+            let label = document.createElement("div");
+            label.className = "label";
+            label.style.left = elem.x + "%";
+            label.style.top = elem.y + "%";
             label.textContent = elem.name;
-            points.append(point, label);
+            points.append(point, label); 
 
         }
     }
 }
 
-infoButton.addEventListener('click', () => {
+infoButton.addEventListener("click", () => {
     if (!Iszarny || !Iszarny[helyzet]) return;
 
-    if (infoText.style.display === 'none') {
+    if (infoText.style.display === "none") {
         infoText.textContent = Iszarny[helyzet].info;
-        infoText.style.display = 'block';
+        infoText.style.display = "block";
     } else {
-        infoText.style.display = 'none';
+        infoText.style.display = "none";
     }
 });
-
 
 getIszarny();
 
