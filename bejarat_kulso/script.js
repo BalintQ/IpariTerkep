@@ -2,7 +2,7 @@
 const Kulso = {
     fobejarat:{
         title: 'Főbejárat',
-        image: '../pictures/large/corridor/I_szarny/_MG_9752.JPG',
+        image: '../pictures/large/corridor/I_szarny/x.JPG',
         points: [
             { name: '', x: 48, y: 50, target: '' },
             { name: '', x: 50, y: 80, target: '' },
@@ -11,7 +11,7 @@ const Kulso = {
 
     i_szarny_bejarat:{
         title: 'I szárny bejárat',
-        image: '../pictures/large/corridor/I_szarny/_MG_9752.JPG',
+        image: '../pictures/large/corridor/I_szarny/x.JPG',
         points: [
             { name: '', x: 48, y: 50, target: '' },
             { name: '', x: 50, y: 80, target: '' },
@@ -19,10 +19,11 @@ const Kulso = {
     },
     l_szarny_bejarat:{
         title: 'Labor szárny bejárat',
-        image: '../pictures/large/corridor/Labor/x.JPG',
+        image: '../pictures/large/corridor/Bejarat_Kulso/_MG_0028.JPG',
         points: [
-            { name: '', x: 48, y: 50, target: '' },
-            { name: '', x: 50, y: 80, target: '' },
+            { name: 'Bemegy L-be', x: 49, y: 53, target: '' },
+            { name: 'Széles folyosó bejárata fele', x: 70, y: 80, target: 'szeles_folyoso_bejarat' },
+
         ]
     },
     labor_folyoso_bejarat:{
@@ -35,26 +36,26 @@ const Kulso = {
     },
         h_szarny_bejarat:{
         title: 'H szárny bejárat',
-        image: '../pictures/large/corridor/Labor/x.JPG',
+        image: '../pictures/large/corridor/Bejarat_Kulso/_MG_0019.JPG',
         points: [
-            { name: '', x: 48, y: 50, target: '' },
-            { name: '', x: 50, y: 80, target: '' },
+            { name: 'Bemegy H', x: 48, y: 45, target: '' },
+            { name: 'Tanári parkoló fele', x: 50, y: 80, target: '' },
         ]
     },
         szeles_folyoso_bejarat:{
         title: 'Széles folyosó bejárat',
-        image: '../pictures/large/corridor/Labor/x.JPG',
+        image: '../pictures/large/corridor/Bejarat_Kulso/_MG_0027.JPG',
         points: [
-            { name: '', x: 48, y: 50, target: '' },
-            { name: '', x: 50, y: 80, target: '' },
+            { name: 'Bemegy Széles folyosóra', x: 49, y: 53, target: '' },
+            { name: 'L-szárny felé', x: 40, y: 80, target: 'l_szarny_bejarat' },
         ]
     },
         gepesz_folyoso_bejarat:{
         title: 'Gépész folyosó bejárat',
         image: '../pictures/large/corridor/Labor/x.JPG',
         points: [
-            { name: '', x: 48, y: 50, target: '' },
-            { name: '', x: 50, y: 80, target: '' },
+            { name: '', x: 50, y: 50, target: '' },
+            { name: '', x: 50, y: 50, target: '' },
         ]
     },
 }
@@ -63,7 +64,7 @@ const Kulso = {
 let photo = document.getElementById('photo');
 let points = document.getElementById('points');
 
-let helyzet = 'fobejarat';
+let helyzet = 'l_szarny_bejarat';
 
 const General=(id)=>{
     if (!Kulso[id]){
@@ -102,4 +103,4 @@ const General=(id)=>{
 }   
 }
 
-General('fobejarat');
+General('l_szarny_bejarat');
