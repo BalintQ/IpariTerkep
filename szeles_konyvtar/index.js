@@ -4,6 +4,8 @@ const imageDiv = byID("image");
 const footer = byID("footer");
 const main = byID("main");
 const debugimgdisplay = byID("debugimgdisplay");
+const debugposdisplay = byID("debugposdisplay");
+const debuggoform = byID("debuggoform");
 
 let folyosoData = null;
 let backList = JSON.parse(localStorage.getItem("backList")) ?? [];
@@ -40,6 +42,7 @@ function loadImage(id)
 function loadData(data)
 {
     folyosoData = data;
+    debuggoform.querySelector("datalist").innerHTML = Array.from(Object.keys(data)).reduce((html, key) => html + `<option>${key}</option>`, "");
     const key = localStorage.getItem("lastPlace") ?? Object.keys(data)[0];
     loadImage(key);
 }
@@ -52,7 +55,7 @@ fetch("/szeles_konyvtar/temp_database.json")
 
 main.style.marginBottom = getComputedStyle(footer).height;
 
-document.body.addEventListener("keypress", (e) =>
+document.addEventListener("keypress", (e) =>
 {
     if (e.key == "b")
     {
@@ -69,4 +72,21 @@ document.body.addEventListener("keypress", (e) =>
         backList = [];
         localStorage.setItem("backList", JSON.stringify(backList));
     }
+    else if (e.key == "g")
+    {
+        debuggoform.style.display = debuggoform.style.display === "block" ? "none" : "block";
+    }
+    else if (e.key == "p")
+    {
+        container.style.display = container.style.display === "block" ? "none" : "block";
+    }
+});
+
+debuggoform.querySelector("input").addEventListener("change", () => loadImage(debuggoform.querySelector("input").value))
+imageDiv.addEventListener("click", (e) =>
+{
+    var rect = e.target.getBoundingClientRect();
+    var x = e.clientX - rect.left;
+    var y = e.clientY - rect.top;
+    debugposdisplay.innerText = Math.round((x*100)/rect.width) + "% ; " + Math.round((y*100)/rect.height) + "%";
 });
