@@ -1,28 +1,40 @@
 <!DOCTYPE html>
 <html lang="hu">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#172d46">
-    <title>Ipari MAP – H szárny</title>
-    <link rel="stylesheet" href="style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Ipari MAP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@500;600&display=swap">
+    <!-- 2) Ez a közös stílus, ne módosítsd, és ne töröld -->
+    <link rel="stylesheet" href="../alap/ipari-kozos.css">
+    <!-- 3) Ide jöhet a saját oldal CSS-ed (opcionális) -->
+    <link rel="stylesheet" href="./style.css">
+    <!-- <link rel="stylesheet" href="sajat-oldal.css"> -->
 </head>
+
 <body>
+    <!-- ======== HEADER (másold változtatás nélkül, csak a h1 szövegét írd át) ======== -->
+    <header>
+        <div class="logo">
+            <img src="../alap/ipari_logo.svg" alt="Ipari logó">
+        </div>
+        <h1>H szárny</h1>
+        <a class="back" href="./Ipari MAP demo.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10 3L5 8l5 5" />
+            </svg>Vissza a főoldalra</a>
+    </header>
+    <!-- ======== HEADER VÉGE ======== -->
 
-<header class="fejlec">
-    <img src="alap/ipari_logo.svg" alt="Ipari logó">
-    <div>
-        <h1>Ipari MAP</h1>
-        <p>H szárny – virtuális épületbejárás</p>
-    </div>
-</header>
-
-<main>
-    <section class="nezetvalto">
+    <!-- ======== ITT VAN AZ OLDAL SAJÁT TARTALMA ======== -->
+    <main>
+        <!-- <section class="nezetvalto">
         <button class="nezet aktiv" data-nezet="seta">Virtuális séta</button>
         <button class="nezet" data-nezet="terkep">Alaprajz</button>
         <button class="nezet" data-nezet="helyek">Helyszínek</button>
-    </section>
+    </section> -->
 
     <section id="seta" class="oldal aktiv">
         <h2 id="cim">Betöltés...</h2>
@@ -84,14 +96,15 @@
 
         <div id="lista"></div>
     </section>
-</main>
+    </main>
 
-<footer>
-    Veszprémi SZC Ipari Technikum
-    <span>Ipari MAP – H szárny</span>
-</footer>
-
-<script src="data.js"></script>
-<script src="script.js"></script>
+    <!-- ======== FOOTER (másold változtatás nélkül) ======== -->
+    <footer>
+        <p>&copy; 2026 • Veszprémi Szakképzési Centrum Ipari Technikum</p>
+    </footer>
+    <!-- ======== FOOTER VÉGE ======== -->
+    <script src="./data.js"></script>
+    <script src="./script.js"></script>
 </body>
+
 </html>

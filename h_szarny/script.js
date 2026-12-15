@@ -1,9 +1,29 @@
+
 let aktualis = 'start';
 let elozmenyek = [];
 let aktualisEmelet = 0;
 let aktivSzuro = 'mind';
 
 const elerheto = Object.keys(helyszinek);
+
+function kepMeret() {
+    if (window.innerWidth <= 600) return 'small';
+    if (window.innerWidth <= 1200) return 'medium';
+    return 'large';
+}
+
+function kepUtvonal(kep) {
+    const meret = kepMeret();
+    let utvonal = kep.replace('/small/', '/' + meret + '/');
+
+    if (meret === 'large') {
+        utvonal = utvonal.replace('.jpg', '.JPG');
+    }
+
+    return utvonal;
+}
+
+let utolsoMeret = kepMeret();
 
 function megnyit(id) {
     if (!helyszinek[id]) return;
@@ -27,13 +47,13 @@ function megjelenit() {
         hely.info;
 
     document.getElementById('kep').src =
-        hely.image;
+        kepUtvonal(hely.image);
 
     document.getElementById('kep').alt =
         hely.title;
 
     document.getElementById('szint').textContent =
-        'Szint: ' + hely.szint + '. emelet'
+        ('Szint: ' + hely.szint + '. emelet')
             .replace('0. emelet', 'Földszint');
 
     document.getElementById('helyszam').textContent =
@@ -209,11 +229,19 @@ function nezetValt(nezet) {
     if (nezet === 'terkep') terkepFrissit();
     if (nezet === 'helyek') listaFrissit();
 }
-
++
 document.querySelectorAll('.nezet').forEach(gomb => {
     gomb.addEventListener('click', () => {
         nezetValt(gomb.dataset.nezet);
     });
+});
+
+window.addEventListener('resize', () => {
+    if (kepMeret() === utolsoMeret) return;
+
+    utolsoMeret = kepMeret();
+    document.getElementById('kep').src =
+        kepUtvonal(helyszinek[aktualis].image);
 });
 
 megjelenit();
